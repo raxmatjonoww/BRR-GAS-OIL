@@ -264,6 +264,15 @@
 }
 
 @media (max-width: 480px) {
+  .Main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
   .Main-text h1 {
     font-size: 2.2rem;
   }
