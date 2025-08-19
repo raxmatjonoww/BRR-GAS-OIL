@@ -20,12 +20,12 @@
   gap: 3rem;
   z-index: 1;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(46, 106, 179, 0.3), 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0px 40px rgba(46, 106, 179, 0.3), 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
 .Main2-content:hover {
-  box-shadow: 0 20px 50px rgba(46, 106, 179, 0.5), 0 10px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0px 50px rgba(46, 106, 179, 0.5), 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* Gradient border pseudo-element */
@@ -82,12 +82,12 @@
   max-width: 500px;
   border-radius: 20px;
   object-fit: cover;
-  box-shadow: 0 10px 35px rgba(46, 106, 179, 0.3), 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0px 35px rgba(46, 106, 179, 0.3), 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
 .Main2-image img:hover {
-  box-shadow: 0 15px 50px rgba(46, 106, 179, 0.5), 0 10px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0px 50px rgba(46, 106, 179, 0.5), 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* ======================== Responsive ======================= */
