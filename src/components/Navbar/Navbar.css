@@ -5,14 +5,14 @@
     top: 0;
     left: 0;
     z-index: 999;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(40px);
     transition: all 0.3s ease;
   }
   
   .Navbar__container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 1rem 1rem;
+    padding: 0.3rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -81,7 +81,7 @@
     .Navbar__container {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 0.7rem 1rem;
+      padding: 0.3rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;

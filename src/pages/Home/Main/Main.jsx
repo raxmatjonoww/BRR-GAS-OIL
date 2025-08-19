@@ -24,6 +24,8 @@ const Main = () => {
             <Link to="/contact">
               <button className="secondary-btn">
                 Связаться с Нами
+                <ChevronRight className="icon" />
+
               </button>
             </Link>
           </div>
