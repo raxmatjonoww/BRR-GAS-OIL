@@ -7,25 +7,13 @@ import "./Main.css";
 const Main = () => {
   return (
     <div className="Main">
-      {/* Декоративные элементы */}
-      <div className="decorative">
-        <div className="circle green-circle"></div>
-        <div className="circle orange-circle"></div>
-        <div className="circle blue-circle"></div>
-        <div className="grid-overlay"></div>
-      </div>
-
-      {/* Основное содержимое */}
       <div className="Main__container">
-        {/* Text section */}
         <div className="Main-text">
           <h1>Масла и Топливо Премиум Качества</h1>
           <p>
             BRR GAS OIL INTERNATIONAL предлагает высококачественные масла Mobil, Shell и Tatneft,
             а также премиальный бензин марок 92/95 для всех ваших автомобильных потребностей.
           </p>
-
-          {/* Buttons */}
           <div className="Main-buttons">
             <Link to="/products">
               <button className="primary-btn">
@@ -39,8 +27,6 @@ const Main = () => {
               </button>
             </Link>
           </div>
-
-          {/* Features */}
           <div className="Main-features">
             <div className="feature">
               <span className="icon-bg"><Droplets size={20} /></span>
@@ -53,8 +39,6 @@ const Main = () => {
             </div>
           </div>
         </div>
-
-        {/* Logo section */}
         <div className="Main-logo">
           <div className="pulse-wrapper">
             <div className="pulse-circle"></div>

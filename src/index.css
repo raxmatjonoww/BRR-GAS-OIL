@@ -21,13 +21,13 @@
 /* ======================== Body va overlay ======================= */
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 200px;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   position: relative;
-  background-color: #000713;
+  background-color: #000000;
   overflow-x: hidden;
   padding-top: 60px; /* Navbar uchun joy */
 }
