@@ -1,0 +1,117 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000713;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --green: #4F9F42;
+  --blue: #2E6AB3;
+  --orange: #E8832A;
+  --gray-light: #a5aaba;
+}
+
+/* ======================== Body va overlay ======================= */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  background-color: #000713;
+  overflow-x: hidden;
+  padding-top: 60px; /* Navbar uchun joy */
+}
+
+/* Grid overlay body ustida */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGZpbGw9IiMyMjIiIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzFhMSAxIDAgMSAxLTIgMCAxIDEgMCAwIDEgMiAweiIgZmlsbD0iIzQ0NCIvPjwvZz48L3N2Zz4=");
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ======================== Max-width container ======================= */
+#root {
+  width: 100%;
+  max-width: 1400px;
+  position: relative;
+  z-index: 1;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* ======================== Buttons ======================= */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: black;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* ======================== Light mode ======================= */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+    color: #000;
+  }
+}
+
+/* ======================== Responsive ======================= */
+@media (max-width: 1024px) {
+  #root {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #root {
+    padding: 0 1.5rem;
+  }
+  button {
+    width: 100%;
+    padding: 0.8em 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 0 1rem;
+  }
+  button {
+    font-size: 0.9em;
+    padding: 0.6em 1em;
+  }
+}

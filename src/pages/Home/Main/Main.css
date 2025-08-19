@@ -1,0 +1,308 @@
+:root {
+  --green: #4F9F42;
+  --blue: #2E6AB3;
+  --orange: #E8832A;
+  --orange-light: #FFB347;
+  --gray-light: #a5aaba;
+  --text-light: #fff;
+  --dark-bg: #000713;
+  --max-width: 1400px;
+}
+
+/* ======================== Main container ======================= */
+.Main {
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* ======================== Decorative circles ======================= */
+.decorative .circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: 0;
+}
+
+.Main__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: var(--max-width);
+  gap: 2rem;
+  flex-wrap: nowrap;
+  padding: 0 0rem;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* ======================== Text section ======================= */
+.Main-text {
+  max-width: 550px;
+  text-align: left;
+}
+
+.Main-text h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.Main-text p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: var(--gray-light);
+}
+
+/* ======================== Buttons ======================= */
+.Main-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.Main-buttons button {
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn {
+  background: linear-gradient(45deg, var(--green), var(--blue));
+  color: var(--text-light);
+}
+
+.primary-btn:hover {
+  background: linear-gradient(45deg, var(--blue), var(--green));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
+}
+
+.secondary-btn {
+  background: linear-gradient(45deg, var(--green), var(--blue));
+  color: var(--text-light);
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(45deg, var(--blue), var(--green));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
+}
+
+
+.icon {
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.primary-btn:hover .icon {
+  transform: translateX(4px);
+}
+
+/* ======================== Features section ======================= */
+.Main-features {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gray-light);
+  transition: transform 0.3s ease, color 0.3s ease;
+  cursor: default;
+}
+
+.feature:hover {
+  color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+.icon-bg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: rgba(79, 159, 66, 0.2);
+  transition: all 0.3s ease;
+}
+
+.orange-bg {
+  background-color: rgba(232, 131, 42, 0.2);
+}
+
+.feature:hover .icon-bg {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(79, 159, 66, 0.3);
+}
+
+.orange-bg.feature:hover .icon-bg {
+  box-shadow: 0 4px 15px rgba(232, 131, 42, 0.3);
+}
+
+.divider {
+  width: 1px;
+  height: 2rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  align-self: center;
+  transition: background-color 0.3s ease;
+}
+
+.Main-features .divider:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ======================== Logo / Pulse ======================= */
+.Main-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pulse-wrapper {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pulse-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 106, 179, 0.3) 0%, rgba(79, 159, 66, 0.2) 50%, rgba(232, 131, 42, 0.1) 100%);
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.logo-img {
+  position: relative;
+  z-index: 2;
+  width: 95%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* ======================== Responsive ======================= */
+@media (max-width: 1024px) {
+  .pulse-wrapper {
+    width: 350px;
+    height: 350px;
+  }
+
+  .Main {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  .Main__container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .Main-logo {
+    display: none;
+  }
+
+  .Main-buttons {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .Main-text {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .Main-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .Main-text p {
+    font-size: 1rem;
+  }
+
+  .Main-buttons {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .Main-buttons button {
+    width: 100%;
+    font-size: 1rem;
+    padding: 12px 0;
+    text-align: center;
+  }
+
+  .Main-features {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .feature {
+    font-size: 1rem;
+    gap: 1rem;
+  }
+
+  .icon-bg {
+    padding: 0.8rem;
+  }
+}

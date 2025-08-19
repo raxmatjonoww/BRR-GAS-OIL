@@ -1,0 +1,18 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar/Navbar';
+import Home from './pages/Home/Home';
+
+function App() {
+  return (
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {/* Keyinchalik boshqa sahifalarni shu yerga qo'shishingiz mumkin */}
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
