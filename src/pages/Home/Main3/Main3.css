@@ -27,7 +27,7 @@
     z-index: 1;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 0px;
 }
 
 /* Header */
@@ -228,18 +228,142 @@
 
 
 
-/* Responsive */
-@media (max-width: 768px) {
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+/* Large screens (1200px and below) */
+@media (max-width: 1200px) {
     .section-header h2 {
-        font-size: 2.1rem;
+      font-size: 2.6rem;
     }
-
+  
     .section-header .description {
-        font-size: 1rem;
+      font-size: 1.2rem;
+      max-width: 650px;
     }
-
+  
     .glass-card {
-        min-height: 210px;
-        padding: 18px;
+      padding: 32px 24px;
+      min-height: 220px;
     }
-}
+  }
+  
+  /* Tablets (992px and below) */
+  @media (max-width: 992px) {
+    .services-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+  
+    .section-header h2 {
+      font-size: 2.3rem;
+    }
+  
+    .section-header .description {
+      font-size: 1.1rem;
+    }
+  
+    .glass-card {
+      padding: 28px 20px;
+      min-height: 210px;
+    }
+  
+    .card-title {
+      font-size: 1.2rem;
+    }
+  
+    .card-text {
+      font-size: 1rem;
+    }
+  }
+  
+  /* Mobile (768px and below) */
+  @media (max-width: 768px) {
+    .services-section {
+      padding: 4rem 0;
+    }
+  
+    .section-header h2 {
+      font-size: 2rem;
+    }
+  
+    .section-header .description {
+      font-size: 1rem;
+      max-width: 100%;
+    }
+  
+    .glass-card {
+      padding: 20px 16px;
+      min-height: 200px;
+    }
+  
+    .icon-wrapper {
+      width: 56px;
+      height: 56px;
+      font-size: 1.6rem;
+    }
+  }
+  
+  /* Small Mobile (576px and below) */
+  @media (max-width: 576px) {
+    .section-header h2 {
+      font-size: 1.7rem;
+      text-align: left;
+    }
+  
+    .section-header .description {
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+  
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  
+    .glass-card {
+      padding: 18px;
+      min-height: 180px;
+    }
+  
+    .card-title {
+      font-size: 1.1rem;
+    }
+  
+    .card-text {
+      font-size: 0.95rem;
+    }
+  
+    .card-link {
+      padding: 8px 20px;
+      font-size: 0.9rem;
+    }
+  }
+  
+  /* Extra Small (400px and below) */
+  @media (max-width: 400px) {
+    .section-header h2 {
+      font-size: 2rem;
+      text-align: left;
+    }
+    .section-header .description {
+        font-size: 1.1rem;
+        max-width: 100%;
+      }
+    .glass-card {
+      padding: 15px;
+    }
+  
+    .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      font-size: 1.4rem;
+    }
+  
+    .card-text {
+      font-size: 0.85rem;
+    }
+  }
+  
