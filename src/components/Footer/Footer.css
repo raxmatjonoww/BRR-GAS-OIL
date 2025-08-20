@@ -1,0 +1,179 @@
+/* General variables */
+:root {
+  --brr-orange: #E8832A;
+  --brr-green: #4F9F42;
+  --brr-blue: #2E6AB3;
+  --light-text: rgb(216, 216, 216);
+  --gray: #a4a9b3;
+}
+
+/* Footer umumiy */
+.footer {
+  padding: 5rem 2rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  background: transparent; /* fon bo‘sh */
+  color: var(--light-text);
+}
+
+.footer-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4rem;
+  padding-top: 3rem;
+}
+
+/* Logo qismi */
+.footer-logo {
+  display: flex;
+  align-items: center;
+}
+.footer-logo-img {
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  border-radius: 50%;
+  object-fit: contain;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.footer-logo-img:hover {
+  transform: scale(1.12);
+}
+.footer-logo-text {
+  margin-left: 10px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+}
+
+/* Tavsif */
+.footer-desc {
+  margin-top: 1.5rem;
+  color: var(--gray);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 380px;
+}
+.footer-desc span {
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Bo‘lim sarlavhasi */
+.footer-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--brr-orange);
+  position: relative;
+}
+.footer-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--brr-orange);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* Linklar */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-link {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--light-text);
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+.footer-link:hover {
+  color: var(--brr-orange);
+  transform: translateX(5px);
+}
+
+/* Kontaktlar */
+.footer-contacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-contacts li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.05rem;
+}
+.footer-contacts a {
+  color: var(--light-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-contacts a:hover {
+  color: var(--brr-orange);
+}
+
+/* Icon ranglari */
+.icon-green { color: var(--brr-green); }
+.icon-blue { color: var(--brr-blue); }
+.icon-orange { color: var(--brr-orange); }
+
+/* Flex container for quick links */
+.footer-quick-links {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-top: -24px;
+}
+
+/* Footer pastki qismi */
+.footer-bottom {
+  border-top: 1px solid #d1d5db;
+  margin-top: 3rem;
+  padding: 1.8rem 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+/* Responsiv */
+@media (max-width: 1024px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .footer-quick-links {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-logo-text {
+    font-size: 1rem;
+  }
+  .footer-desc {
+    font-size: 0.95rem;
+  }
+  .footer-title {
+    font-size: 1.1rem;
+  }
+  .footer-link,
+  .footer-contacts a {
+    font-size: 0.95rem;
+  }
+}

@@ -4,7 +4,7 @@ import Navbar from './components/Navbar/Navbar';
 import Home from './pages/Home/Home';
 import CursorTrail from "./components/CursorTrail/CursorTrail";
 import Order from "./components/Order/Order";
-
+import Footer from './components/Footer/Footer';
 
 
 function App() {
@@ -17,6 +17,7 @@ function App() {
         {/* Keyinchalik boshqa sahifalarni shu yerga qo'shishingiz mumkin */}
       </Routes>
       <Order />
+      <Footer/>
     </Router>
   );
 }
