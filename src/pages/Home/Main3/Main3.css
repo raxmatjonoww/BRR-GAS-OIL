@@ -21,16 +21,6 @@
     color: var(--gray-light);
 }
 
-@keyframes bgMove {
-    0% {
-        transform: translateX(-40px) translateY(-20px);
-    }
-
-    100% {
-        transform: translateX(40px) translateY(20px);
-    }
-}
-
 /* Container */
 .container {
     position: relative;
@@ -42,18 +32,18 @@
 
 /* Header */
 .section-header h2 {
-    font-size: 2.6rem;
+    font-size: 3rem;
     font-weight: 700;
     background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 }
 
 .section-header .description {
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     color: var(--gray-light);
-    max-width: 700px;
+    max-width: 800px;
     margin: 0 auto 3rem;
     line-height: 1.6;
 }
@@ -62,27 +52,46 @@
 .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2rem;
+    gap: 3rem;
 }
 
 /* Glass card */
 .glass-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
     border-radius: 20px;
-    padding: 24px 20px;
+    padding: 40px 30px;
     min-height: 240px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    transition: transform var(--transition), box-shadow var(--transition), border var(--transition);
+    transition: transform var(--transition), box-shadow var(--transition);
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Gradient border effect */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
 }
 
 .glass-card:hover {
     transform: translateY(-10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    /* box-shadow: 0 10px 25px rgba(26, 91, 255, 0.35); */
+    box-shadow: 0 0px 40px rgba(46, 106, 179, 0.35),
+        0 0px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* Icon wrappers */
@@ -93,24 +102,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 2rem;
     transition: transform 0.3s ease;
+    box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.05);
 }
 
 .icon-wrapper.green {
     background: rgba(79, 159, 66, 0.15);
     color: var(--green);
+    box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.orange {
     background: rgba(232, 131, 42, 0.15);
     color: var(--orange);
+    box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.blue {
     background: rgba(46, 106, 179, 0.15);
     color: var(--blue);
+    box-shadow: 0px 0px 20px;
 }
 
 /* Pulse animation for icons */
@@ -134,13 +147,13 @@
 
 /* Card content */
 .card-title {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 600;
     color: var(--text-light);
 }
 
 .card-text {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     line-height: 1.5;
     color: var(--gray-light);
 }
@@ -155,21 +168,65 @@
     transition: all var(--transition);
 }
 
+.card-link {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+/* Green */
 .card-link.green {
     color: var(--green);
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: 2px solid var(--green);
+    background: transparent;
 }
 
+.card-link.green:hover {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(79, 159, 66, 0.35);
+}
+
+/* Orange */
 .card-link.orange {
     color: var(--orange-light);
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: 2px solid var(--orange-light);
+    background: transparent;
 }
 
+.card-link.orange:hover {
+    background: var(--orange-light);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(232, 131, 42, 0.35);
+}
+
+/* Blue */
 .card-link.blue {
     color: var(--blue);
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: 2px solid var(--blue);
+    background: transparent;
 }
 
-.card-link:hover {
-    transform: translateX(5px);
+.card-link.blue:hover {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
 }
+
+/* General hover effect */
+.card-link:hover {
+    transform: translateY(-4px);
+}
+
+
 
 /* Responsive */
 @media (max-width: 768px) {
