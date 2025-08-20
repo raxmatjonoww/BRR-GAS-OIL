@@ -1,158 +1,188 @@
-.Main3 {
+:root {
+    --green: #4F9F42;
+    --blue: #2E6AB3;
+    --orange: #E8832A;
+    --orange-light: #FFB347;
+    --gray-light: #a5aaba;
+    --text-light: #fff;
+    --dark-bg: #000713;
+    --max-width: 1400px;
+    --transition: 0.35s ease;
+}
+
+/* Section */
+.services-section {
     width: 100%;
-    padding: 6rem 0rem;
+    padding: 6rem 0;
     font-family: 'Poppins', sans-serif;
-    display: flex;
-    justify-content: center;
-    color: #a5aaba;
-  }
-  
-  .Main3__container {
-    max-width: 1400px;
-    width: 100%;
-  }
-  
-  .Main3-content {
+    text-align: center;
     position: relative;
-    padding: 40px 100px;
-    display: flex;
-    border-radius: 20px;
-    gap: 3rem;
-    z-index: 1;
     overflow: hidden;
-    /* background: rgba(255, 255, 255, 0.02); */
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0px 40px rgba(46, 106, 179, 0.3),
-                0 5px 15px rgba(0, 0, 0, 0.15);
-    transition: all 0.35s ease;
-  }
-  
-  .Main3-content:hover {
-    box-shadow: 0 0px 55px rgba(46, 106, 179, 0.5),
-                0 15px 25px rgba(0, 0, 0, 0.2);
-  }
-  
-  /* Gradient border */
-  .Main3-content::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    padding: 2px;
-    background: linear-gradient(135deg, #4F9F42, #2E6AB3, #E8832A);
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: -1;
-  }
-  
-  /* ======================== Text & Image ======================= */
-  .Main3-text {
-    max-width: 600px;
-  }
-  
-  .Main3 h3 {
-    font-size: 2.5rem;
-    font-weight: 600;
-    margin-bottom: 2rem;
-    background: linear-gradient(135deg, #4F9F42, #2E6AB3);
+    color: var(--gray-light);
+}
+
+@keyframes bgMove {
+    0% {
+        transform: translateX(-40px) translateY(-20px);
+    }
+
+    100% {
+        transform: translateX(40px) translateY(20px);
+    }
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.section-header h2 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
-  
-  .Main3 .company-services ul {
-    list-style: none;
-    padding-left: 0;
-  }
-  
-  .Main3 .company-services li {
-    position: relative;
-    padding-left: 2rem;
     margin-bottom: 1rem;
-    font-size: 1.2rem;
-    line-height: 1.8rem;
-  }
-  
-  .Main3 .company-services li::before {
-    content: "✔";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #2E6AB3;
-    font-weight: bold;
-    font-size: 1.2rem;
-  }
-  
-  .Main3-image {
+}
+
+.section-header .description {
+    font-size: 1.1rem;
+    color: var(--gray-light);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+/* Services grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+/* Glass card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px 20px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition), border var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(26, 91, 255, 0.35);
+}
+
+/* Icon wrappers */
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  
-  .Main3-image img {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 20px;
+    margin-bottom: 12px;
+    font-size: 2rem;
+    transition: transform 0.3s ease;
+}
 
-  }
-  
-  /* ======================== Responsive ======================= */
-  @media (max-width: 1024px) {
-    .Main3-content {
-      gap: 2rem;
-      padding: 30px 40px;
-      box-shadow: none;
+.icon-wrapper.green {
+    background: rgba(79, 159, 66, 0.15);
+    color: var(--green);
+}
+
+.icon-wrapper.orange {
+    background: rgba(232, 131, 42, 0.15);
+    color: var(--orange);
+}
+
+.icon-wrapper.blue {
+    background: rgba(46, 106, 179, 0.15);
+    color: var(--blue);
+}
+
+/* Pulse animation for icons */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
     }
-    .Main3-content::before {
-      display: none;
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.85;
     }
-    .Main3-image img {
-      max-width: 400px;
-      box-shadow: none;
+}
+
+/* Card content */
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.card-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--gray-light);
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.card-link.green {
+    color: var(--green);
+}
+
+.card-link.orange {
+    color: var(--orange-light);
+}
+
+.card-link.blue {
+    color: var(--blue);
+}
+
+.card-link:hover {
+    transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2.1rem;
     }
-  }
-  
-  @media (max-width: 768px) {
-    .Main3-content {
-      flex-direction: column-reverse;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      box-shadow: none;
+
+    .section-header .description {
+        font-size: 1rem;
     }
-    .Main3-content::before {
-      display: none;
+
+    .glass-card {
+        min-height: 210px;
+        padding: 18px;
     }
-    .Main3-image img {
-      max-width: 100%;
-      box-shadow: none;
-    }
-    .Main3 .company-services li {
-      text-align: left;
-      padding-left: 1.8rem;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .Main3 {
-      padding: 4rem 0rem;
-    }
-    .Main3-content {
-      padding: 0px;
-      text-align: left;
-      box-shadow: none;
-    }
-    .Main3 h3 {
-      font-size: 1.4rem;
-    }
-    .Main3 .company-services li {
-      font-size: 1rem;
-    }
-    .Main3-image img {
-      max-width: 100%;
-    }
-  }
-  
+}
