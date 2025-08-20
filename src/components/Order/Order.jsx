@@ -22,6 +22,7 @@ const Order = () => {
 
             <Link to="/products" className="order-btn outline">
               Просмотр Продуктов
+              <ChevronRight className="order-icon" />
             </Link>
           </div>
         </div>
