@@ -47,19 +47,19 @@ const Footer = () => {
             <h3 className="footer-title">Связаться с нами</h3>
             <ul className="footer-contacts">
               <li>
-                <Phone size={18} className="icon-green" />
+                <Phone size={30} className="icon-green" />
                 <a href="tel:+998948000011">+998 (94) 800-00-11</a>
               </li>
               <li>
-                <Instagram size={18} className="icon-orange" />
+                <Instagram size={30} className="icon-orange" />
                 <a href="https://www.instagram.com/brroilgas_uz" target="_blank" rel="noreferrer">brroilgas_uz</a>
               </li>
               <li>
-                <Mail size={18} className="icon-blue" />
+                <Mail size={30} className="icon-blue" />
                 <a href="mailto:info@brroilgas.uz">info@brroilgas.uz</a>
               </li>
               <li>
-                <Facebook size={18} className="icon-blue" />
+                <Facebook size={30} className="icon-blue" />
                 <a href="https://www.facebook.com/brrgasoilinternational" target="_blank" rel="noreferrer">brrgasoilinternational</a>
               </li>
             </ul>

@@ -9,7 +9,7 @@
 
 /* Footer umumiy */
 .footer {
-  padding: 5rem 2rem 2rem;
+  padding: 5rem 0rem 0rem;
   font-family: 'Poppins', sans-serif;
   background: transparent; /* fon bo‘sh */
   color: var(--light-text);
@@ -160,20 +160,26 @@
     flex-direction: column;
     gap: 2rem;
   }
+
+  /* Add this to hide the specified sections on mobile */
+  .footer-quick-links > div:nth-of-type(1),
+  .footer-quick-links > div:nth-of-type(2) {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
   .footer-logo-text {
-    font-size: 1rem;
+    font-size: 1.3rem;
   }
   .footer-desc {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
   }
   .footer-title {
-    font-size: 1.1rem;
+    font-size: 1.4rem;
   }
   .footer-link,
   .footer-contacts a {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
   }
 }
