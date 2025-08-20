@@ -10,16 +10,42 @@
   --transition: 0.35s ease;
 }
 
+/* ==========================
+   Services Section
+========================== */
 .services-section {
   width: 100%;
-  padding: 6rem 0;
-  font-family: var(--font-family-primary);
+  padding: 9rem 0;
+  font-family: 'Montserrat', sans-serif;
   text-align: center;
   position: relative;
   overflow: hidden;
   color: var(--gray-light);
 }
 
+.animated-bg {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(135deg, rgba(79, 159, 66, 0.1), rgba(46, 106, 179, 0.1), rgba(232, 131, 42, 0.1)); */
+  z-index: 0;
+  animation: bgAnimation 15s linear infinite;
+}
+
+@keyframes bgAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Container */
 .container {
   position: relative;
   z-index: 1;
@@ -28,13 +54,14 @@
   padding: 0 0px;
 }
 
+/* Section Header */
 .section-header h2 {
   font-size: 3rem;
   font-weight: 700;
   background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .section-header .description {
@@ -45,22 +72,25 @@
   line-height: 1.6;
 }
 
+/* Services Grid */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 3rem;
 }
 
+/* Glass Cards */
 .glass-card {
   position: relative;
   border-radius: 20px;
-  padding: 40px 30px;
-  min-height: 240px;
+  padding: 40px 20px;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   transition: transform var(--transition), box-shadow var(--transition);
+  backdrop-filter: blur(12px);
   overflow: hidden;
   z-index: 1;
 }
@@ -83,8 +113,10 @@
 
 .glass-card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 15px 45px rgba(46, 106, 179, 0.25), 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
+/* Icon Wrapper */
 .icon-wrapper {
   width: 64px;
   height: 64px;
@@ -92,30 +124,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   font-size: 2rem;
-  transition: transform 0.3s ease;
-  box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.icon-wrapper:hover {
+  transform: scale(1.1);
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .icon-wrapper.green {
   background: rgba(79, 159, 66, 0.15);
   color: var(--green);
-  box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.orange {
   background: rgba(232, 131, 42, 0.15);
   color: var(--orange);
-  box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.blue {
   background: rgba(46, 106, 179, 0.15);
   color: var(--blue);
-  box-shadow: 0px 0px 20px;
 }
 
+/* Pulse animation */
 .pulse {
   animation: pulse 2s infinite;
 }
@@ -134,18 +169,22 @@
   }
 }
 
+/* Card Content */
 .card-title {
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--text-light);
+  margin-bottom: 0.8rem;
 }
 
 .card-text {
   font-size: 1.1rem;
   line-height: 1.5;
   color: var(--gray-light);
+  margin-bottom: 1.5rem;
 }
 
+/* Card Links */
 .card-link {
   display: inline-flex;
   align-items: center;
@@ -154,14 +193,6 @@
   font-weight: 600;
   text-decoration: none;
   transition: all var(--transition);
-}
-
-.card-link {
-  display: inline-block;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.35s ease;
-  cursor: pointer;
 }
 
 .card-link.green {
@@ -210,32 +241,17 @@
   transform: translateY(-4px);
 }
 
-@media (max-width: 1200px) {
-  .section-header h2 {
-    font-size: 2.6rem;
-  }
-
-  .glass-card:hover {
-    transform: translateY(0px);
-  }
-
-  .section-header .description {
-    font-size: 1.2rem;
-    max-width: 650px;
-  }
-
-  .glass-card {
-    padding: 32px 24px;
-    min-height: 220px;
-  }
-}
-
+/* ==========================
+   Responsive Design
+========================== */
 @media (max-width: 992px) {
   .services-grid {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 2rem;
   }
-
+  .glass-card:hover {
+    transform: translateY(0px);
+  }
   .section-header h2 {
     font-size: 2.3rem;
   }
@@ -256,26 +272,6 @@
   .card-text {
     font-size: 1rem;
   }
-}
-
-@media (max-width: 768px) {
-  .services-section {
-    padding: 5rem 0;
-  }
-
-  .section-header h2 {
-    font-size: 2rem;
-  }
-
-  .section-header .description {
-    font-size: 1rem;
-    max-width: 100%;
-  }
-
-  .glass-card {
-    padding: 20px 16px;
-    min-height: 200px;
-  }
 
   .icon-wrapper {
     width: 56px;
@@ -285,54 +281,22 @@
 }
 
 @media (max-width: 576px) {
-  .section-header h2 {
-    font-size: 1.7rem;
-    text-align: left;
-  }
-
-  .section-header .description {
-    font-size: 0.95rem;
-    margin-bottom: 2rem;
-    text-align: left;
-  }
-
   .services-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
   .glass-card {
-    padding: 18px;
-    min-height: 180px;
+    padding: 20px;
+    min-height: 200px;
   }
 
   .card-title {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
 
   .card-text {
-    font-size: 0.95rem;
-  }
-
-  .card-link {
-    padding: 8px 20px;
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .section-header h2 {
-    font-size: 2rem;
-    text-align: left;
-  }
-
-  .section-header .description {
-    font-size: 1.1rem;
-    max-width: 100%;
-  }
-
-  .glass-card {
-    padding: 20px;
+    font-size: 1rem;
   }
 
   .icon-wrapper {
@@ -341,7 +305,14 @@
     font-size: 1.4rem;
   }
 
-  .card-text {
-    font-size: 0.85rem;
+  .section-header h2 {
+    font-size: 2rem;
+    text-align: left;
   }
-} 
+
+  .section-header .description {
+    font-size: 1rem;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+}
