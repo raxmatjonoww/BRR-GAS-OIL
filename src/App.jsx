@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
 import Navbar from './components/Navbar/Navbar';
 import Home from './pages/Home/Home';
 import CursorTrail from "./components/CursorTrail/CursorTrail";
@@ -7,17 +9,33 @@ import Order from "./components/Order/Order";
 import Footer from './components/Footer/Footer';
 import logo from './assets/logo.png';
 import Contact from './pages/Contact/Contact';
+import './App.css';
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [showScroll, setShowScroll] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 3000);
-
+    const timer = setTimeout(() => setLoading(false), 3000);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    const checkScrollTop = () => {
+      if (!showScroll && window.pageYOffset > 400) {
+        setShowScroll(true);
+      } else if (showScroll && window.pageYOffset <= 400) {
+        setShowScroll(false);
+      }
+    };
+
+    window.addEventListener('scroll', checkScrollTop);
+    return () => window.removeEventListener('scroll', checkScrollTop);
+  }, [showScroll]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   if (loading) {
     return (
@@ -29,14 +47,20 @@ function App() {
 
   return (
     <Router>
-      <CursorTrail/>
+      <CursorTrail />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<Contact/>} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Order />
-      <Footer/>
+      <Footer />
+
+      {showScroll && (
+        <button className="scroll-to-top" onClick={scrollToTop}>
+          <FontAwesomeIcon icon={faArrowUp} />
+        </button>
+      )}
     </Router>
   );
 }
@@ -50,7 +74,7 @@ const styles = {
     alignItems: 'center',
   },
   logo: {
-    width: '150px', 
+    width: '150px',
     animation: 'pulse 1s infinite',
   },
 };
