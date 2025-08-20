@@ -32,11 +32,11 @@
 
 .Main-text {
   flex: 1 1 400px;
-  max-width: 550px;
+  max-width: 540px;
 }
 
 .Main-text h1 {
-  font-size: 3rem;
+  font-size: 2.7rem;
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 1rem;
@@ -46,7 +46,7 @@
 }
 
 .Main-text p {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   margin-bottom: 2rem;
   color: var(--gray-light);
 }
