@@ -2,7 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import Home from './pages/Home/Home';
-import CursorTrail from "./Components/CursorTrail/CursorTrail";
+import CursorTrail from "./components/CursorTrail/CursorTrail";
+import Order from "./components/Order/Order";
+
 
 
 function App() {
@@ -14,6 +16,7 @@ function App() {
         <Route path="/" element={<Home />} />
         {/* Keyinchalik boshqa sahifalarni shu yerga qo'shishingiz mumkin */}
       </Routes>
+      <Order />
     </Router>
   );
 }
