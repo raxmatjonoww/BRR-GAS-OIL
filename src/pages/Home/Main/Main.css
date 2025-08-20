@@ -178,15 +178,15 @@
 
 .pulse-circle {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  width: 110%;
+  height: 110%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(46, 106, 179, 0.3) 0%, rgba(79, 159, 66, 0.2) 50%, rgba(232, 131, 42, 0.1) 100%);
   animation: pulse 2s ease-in-out infinite;
 }
 
 .logo-img {
-  width: 90%;
+  width: 100%;
   border-radius: 50%;
   object-fit: cover;
   z-index: 1;
