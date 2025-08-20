@@ -3,18 +3,12 @@ import { FiUser, FiPhone, FiMail } from "react-icons/fi";
 import "./Contact.css";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-  });
-
+  const [formData, setFormData] = useState({ name: "", phone: "", email: "" });
   const [loading, setLoading] = useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
+  const [modal, setModal] = useState(false);
 
-  const handleChange = (e) => {
+  const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,27 +16,21 @@ const Contact = () => {
 
     const botToken = "YOUR_BOT_TOKEN";
     const chatId = "YOUR_CHAT_ID";
-    const message = `
-Имя: ${formData.name}
-Телефон: ${formData.phone}
-Email: ${formData.email}
-    `;
+    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}`;
 
     try {
       await fetch(
-        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`
+        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(
+          msg
+        )}`
       );
-
-      setLoading(false);
       setFormData({ name: "", phone: "", email: "" });
-      setModalVisible(true);
-
-      // Modal 4 soniyadan keyin yo'qoladi
-      setTimeout(() => setModalVisible(false), 4000);
-    } catch (error) {
-      console.error(error);
-      setLoading(false);
+      setModal(true);
+      setTimeout(() => setModal(false), 3500);
+    } catch {
       alert("Произошла ошибка. Попробуйте снова.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -50,7 +38,7 @@ Email: ${formData.email}
     <section className="contact-section">
       <div className="contact-container">
         <div className="contact-left">
-          <h2>Затрудняетесь с выбором?</h2>
+          <h2>Затрудняетесь <br /> с выбором?</h2>
           <p>Заполните форму и мы перезвоним вам в ближайшее время</p>
         </div>
 
@@ -100,7 +88,7 @@ Email: ${formData.email}
         </form>
       </div>
 
-      {modalVisible && (
+      {modal && (
         <div className="modal-overlay">
           <div className="modal-content">
             <span className="modal-check">✔</span>
