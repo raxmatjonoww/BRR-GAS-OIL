@@ -7,6 +7,7 @@ import CursorTrail from "./components/CursorTrail/CursorTrail";
 import Order from "./components/Order/Order";
 import Footer from './components/Footer/Footer';
 import logo from './assets/logo.png'; // logoningiz yo'li
+import Contact from './components/Contact/Contact';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -34,6 +35,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact/>} />
         {/* Keyinchalik boshqa sahifalarni shu yerga qo'shishingiz mumkin */}
       </Routes>
       <Order />
