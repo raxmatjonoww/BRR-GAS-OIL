@@ -14,7 +14,7 @@
 .services-section {
     width: 100%;
     padding: 6rem 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-family-primary);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -283,7 +283,7 @@
   /* Mobile (768px and below) */
   @media (max-width: 768px) {
     .services-section {
-      padding: 4rem 0;
+      padding: 5rem 0;
     }
   
     .section-header h2 {

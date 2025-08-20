@@ -1,7 +1,7 @@
 .Main2 {
   width: 100%;
   padding: 6rem 0rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-family-primary);
   display: flex;
   justify-content: center;
   color: #a5aaba;
@@ -48,6 +48,7 @@
 /* ======================== Text & Image ======================= */
 .Main2-text {
   max-width: 550px;
+  font-family: var(--font-family-primary);
 }
 
 .Main2 h2 {
@@ -133,7 +134,7 @@
 
 @media (max-width: 480px) {
   .Main2 {
-    padding: 4rem 0rem;
+    padding: 0rem 0rem;
   }
 
   .Main2-content {
