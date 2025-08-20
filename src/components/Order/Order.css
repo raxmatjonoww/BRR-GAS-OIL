@@ -45,7 +45,7 @@
   /* background: rgba(255, 255, 255, 0.02); */
   border: 2px solid rgba(46, 106, 179, 0.2);
   border-radius: 20px;
-  padding: 40px 30px;
+  padding: 0px 30px;
   color: var(--text-light);
   display: flex;
   flex-direction: column;
@@ -63,7 +63,7 @@
 }
 
 .order-text {
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: var(--gray-light);
   margin-bottom: 35px;
   line-height: 1.6;

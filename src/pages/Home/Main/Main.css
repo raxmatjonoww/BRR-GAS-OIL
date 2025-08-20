@@ -12,8 +12,9 @@
 
 .Main {
   width: 100%;
-  padding: 13rem 0rem;
+  padding: 0px 0rem;
   display: flex;
+  height: 100vh;
   justify-content: center;
   font-family: 'Poppins', sans-serif;
   position: relative;
@@ -196,6 +197,7 @@
 
 @media (max-width: 768px) {
   .Main {
+    height: auto;
     padding: 4rem 0rem;
   }
   .Main__container {
@@ -216,6 +218,7 @@
 
 @media (max-width: 480px) {
   .Main {
+    height: auto;
     padding: 3rem 0rem;
   }
   .Main-text h1 {
