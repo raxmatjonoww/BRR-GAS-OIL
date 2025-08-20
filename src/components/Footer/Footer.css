@@ -10,7 +10,7 @@
 /* Footer umumiy */
 .footer {
   padding: 5rem 0rem 0rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-family-primary);
   background: transparent; /* fon bo‘sh */
   color: var(--light-text);
 }
