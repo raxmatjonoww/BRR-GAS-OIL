@@ -22,11 +22,11 @@ const Navbar = () => {
 
         {/* Links */}
         <nav className={`Navbar__links ${menuOpen ? 'active' : ''}`}>
-          <a href="/" onClick={closeMenu}>Home</a>
-          <a href="#services" onClick={closeMenu}>Products</a>
-          <a href="#about" onClick={closeMenu}>Gasoline</a>
-          <a href="#blog" onClick={closeMenu}>Blog</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+          <a href="/" onClick={closeMenu}>Главная</a>
+          <a href="/" onClick={closeMenu}>Продукты</a>
+          <a href="/" onClick={closeMenu}>Бензин</a>
+          <a href="/" onClick={closeMenu}>Блог</a>
+          <a href="/" onClick={closeMenu}>Контакты</a>
         </nav>
 
         {/* Hamburger toggle */}

@@ -29,9 +29,10 @@ const Footer = () => {
             <h3 className="footer-title">Быстрые ссылки</h3>
             <ul className="footer-links">
               <li><Link to="/" className="footer-link">Главная</Link></li>
-              <li><Link to="/products" className="footer-link">Продукты</Link></li>
-              <li><Link to="/about" className="footer-link">О нас</Link></li>
-              <li><Link to="/contact" className="footer-link">Контакты</Link></li>
+              <li><Link to="/" className="footer-link">Продукты</Link></li>
+              <li><Link to="/" className="footer-link">Бензин</Link></li>
+              <li><Link to="/" className="footer-link">Контакты</Link></li>
+              <li><Link to="/" className="footer-link">Блог</Link></li>
             </ul>
           </div>
           <div>
