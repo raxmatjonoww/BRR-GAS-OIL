@@ -1,4 +1,3 @@
-// App.jsx
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
@@ -6,14 +5,13 @@ import Home from './pages/Home/Home';
 import CursorTrail from "./components/CursorTrail/CursorTrail";
 import Order from "./components/Order/Order";
 import Footer from './components/Footer/Footer';
-import logo from './assets/logo.png'; // logoningiz yo'li
-import Contact from './components/Contact/Contact';
+import logo from './assets/logo.png';
+import Contact from './pages/Contact/Contact';
 
 function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 2 soniya loading
     const timer = setTimeout(() => {
       setLoading(false);
     }, 3000);
@@ -36,7 +34,6 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact/>} />
-        {/* Keyinchalik boshqa sahifalarni shu yerga qo'shishingiz mumkin */}
       </Routes>
       <Order />
       <Footer/>

@@ -1,4 +1,3 @@
-/* Cursor Trail */
 .trail-dot {
   position: fixed;
   top: -10px;
@@ -15,9 +14,8 @@
   transition: transform 0.1s ease-out;
 }
 
-/* Kursor effektini responsive holatda yashirish */
 @media (max-width: 768px) {
   .trail-dot {
-    display: none !important; /* !important yordamida ustunlikni ta'minlash */
+    display: none !important; 
   }
 }

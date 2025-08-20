@@ -1,371 +1,347 @@
 :root {
-    --green: #4F9F42;
-    --blue: #2E6AB3;
-    --orange: #E8832A;
-    --orange-light: #FFB347;
-    --gray-light: #a5aaba;
-    --text-light: #fff;
-    --dark-bg: #000713;
-    --max-width: 1400px;
-    --transition: 0.35s ease;
+  --green: #4F9F42;
+  --blue: #2E6AB3;
+  --orange: #E8832A;
+  --orange-light: #FFB347;
+  --gray-light: #a5aaba;
+  --text-light: #fff;
+  --dark-bg: #000713;
+  --max-width: 1400px;
+  --transition: 0.35s ease;
 }
 
-/* Section */
 .services-section {
-    width: 100%;
-    padding: 6rem 0;
-    font-family: var(--font-family-primary);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    color: var(--gray-light);
+  width: 100%;
+  padding: 6rem 0;
+  font-family: var(--font-family-primary);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--gray-light);
 }
 
-/* Container */
 .container {
-    position: relative;
-    z-index: 1;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 0px;
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 0px;
 }
 
-/* Header */
 .section-header h2 {
-    font-size: 3rem;
-    font-weight: 700;
-    background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 2rem;
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
 }
 
 .section-header .description {
-    font-size: 1.4rem;
-    color: var(--gray-light);
-    max-width: 800px;
-    margin: 0 auto 3rem;
-    line-height: 1.6;
+  font-size: 1.4rem;
+  color: var(--gray-light);
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
 }
 
-/* Services grid */
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3rem;
 }
 
-/* Glass card */
 .glass-card {
-    position: relative;
-    border-radius: 20px;
-    padding: 40px 30px;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: transform var(--transition), box-shadow var(--transition);
-    /* background: rgba(255, 255, 255, 0.02); */
-    overflow: hidden;
-    z-index: 1;
+  position: relative;
+  border-radius: 20px;
+  padding: 40px 30px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  overflow: hidden;
+  z-index: 1;
 }
 
-/* Gradient border effect */
 .glass-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--green), var(--blue));
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: -1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .glass-card:hover {
-    transform: translateY(-10px);
+  transform: translateY(-10px);
 }
 
-/* Icon wrappers */
 .icon-wrapper {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
-    font-size: 2rem;
-    transition: transform 0.3s ease;
-    box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.05);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+  box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.05);
 }
 
 .icon-wrapper.green {
-    background: rgba(79, 159, 66, 0.15);
-    color: var(--green);
-    box-shadow: 0px 0px 20px;
+  background: rgba(79, 159, 66, 0.15);
+  color: var(--green);
+  box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.orange {
-    background: rgba(232, 131, 42, 0.15);
-    color: var(--orange);
-    box-shadow: 0px 0px 20px;
+  background: rgba(232, 131, 42, 0.15);
+  color: var(--orange);
+  box-shadow: 0px 0px 20px;
 }
 
 .icon-wrapper.blue {
-    background: rgba(46, 106, 179, 0.15);
-    color: var(--blue);
-    box-shadow: 0px 0px 20px;
+  background: rgba(46, 106, 179, 0.15);
+  color: var(--blue);
+  box-shadow: 0px 0px 20px;
 }
 
-/* Pulse animation for icons */
 .pulse {
-    animation: pulse 2s infinite;
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
 
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 
-    50% {
-        transform: scale(1.15);
-        opacity: 0.85;
-    }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
 }
 
-/* Card content */
 .card-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--text-light);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-light);
 }
 
 .card-text {
-    font-size: 1.1rem;
-    line-height: 1.5;
-    color: var(--gray-light);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--gray-light);
 }
 
 .card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: auto;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
 }
 
 .card-link {
-    display: inline-block;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.35s ease;
-    cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  cursor: pointer;
 }
 
-/* Green */
 .card-link.green {
-    color: var(--green);
-    padding: 10px 25px;
-    border-radius: 20px;
-    border: 2px solid var(--green);
-    background: transparent;
+  color: var(--green);
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 2px solid var(--green);
+  background: transparent;
 }
 
 .card-link.green:hover {
-    background: var(--green);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(79, 159, 66, 0.35);
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79, 159, 66, 0.35);
 }
 
-/* Orange */
 .card-link.orange {
-    color: var(--orange-light);
-    padding: 10px 25px;
-    border-radius: 20px;
-    border: 2px solid var(--orange-light);
-    background: transparent;
+  color: var(--orange-light);
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 2px solid var(--orange-light);
+  background: transparent;
 }
 
 .card-link.orange:hover {
-    background: var(--orange-light);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(232, 131, 42, 0.35);
+  background: var(--orange-light);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(232, 131, 42, 0.35);
 }
 
-/* Blue */
 .card-link.blue {
-    color: var(--blue);
-    padding: 10px 25px;
-    border-radius: 20px;
-    border: 2px solid var(--blue);
-    background: transparent;
+  color: var(--blue);
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 2px solid var(--blue);
+  background: transparent;
 }
 
 .card-link.blue:hover {
-    background: var(--blue);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
 }
 
-/* General hover effect */
 .card-link:hover {
-    transform: translateY(-4px);
+  transform: translateY(-4px);
 }
 
-
-
-/* ===============================
-   RESPONSIVE DESIGN
-================================ */
-
-/* Large screens (1200px and below) */
 @media (max-width: 1200px) {
-    .section-header h2 {
-      font-size: 2.6rem;
-    }
-    
-.glass-card:hover {
-  transform: translateY(0px);
+  .section-header h2 {
+    font-size: 2.6rem;
+  }
+
+  .glass-card:hover {
+    transform: translateY(0px);
+  }
+
+  .section-header .description {
+    font-size: 1.2rem;
+    max-width: 650px;
+  }
+
+  .glass-card {
+    padding: 32px 24px;
+    min-height: 220px;
+  }
 }
 
-    .section-header .description {
-      font-size: 1.2rem;
-      max-width: 650px;
-    }
-  
-    .glass-card {
-      padding: 32px 24px;
-      min-height: 220px;
-    }
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
   }
-  
-  /* Tablets (992px and below) */
-  @media (max-width: 992px) {
-    .services-grid {
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-    }
-  
-    .section-header h2 {
-      font-size: 2.3rem;
-    }
-  
-    .section-header .description {
-      font-size: 1.1rem;
-    }
-  
-    .glass-card {
-      padding: 28px 20px;
-      min-height: 210px;
-    }
-  
-    .card-title {
-      font-size: 1.2rem;
-    }
-  
-    .card-text {
-      font-size: 1rem;
-    }
+
+  .section-header h2 {
+    font-size: 2.3rem;
   }
-  
-  /* Mobile (768px and below) */
-  @media (max-width: 768px) {
-    .services-section {
-      padding: 5rem 0;
-    }
-  
-    .section-header h2 {
-      font-size: 2rem;
-    }
-  
-    .section-header .description {
-      font-size: 1rem;
-      max-width: 100%;
-    }
-  
-    .glass-card {
-      padding: 20px 16px;
-      min-height: 200px;
-    }
-  
-    .icon-wrapper {
-      width: 56px;
-      height: 56px;
-      font-size: 1.6rem;
-    }
+
+  .section-header .description {
+    font-size: 1.1rem;
   }
-  
-  /* Small Mobile (576px and below) */
-  @media (max-width: 576px) {
-    .section-header h2 {
-      font-size: 1.7rem;
-      text-align: left;
-    }
-  
-    .section-header .description {
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-      text-align: left;
-    }
-  
-    .services-grid {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-  
-    .glass-card {
-      padding: 18px;
-      min-height: 180px;
-    }
-  
-    .card-title {
-      font-size: 1.1rem;
-    }
-  
-    .card-text {
-      font-size: 0.95rem;
-    }
-  
-    .card-link {
-      padding: 8px 20px;
-      font-size: 0.9rem;
-    }
+
+  .glass-card {
+    padding: 28px 20px;
+    min-height: 210px;
   }
-  
-  /* Extra Small (400px and below) */
-  @media (max-width: 400px) {
-    .section-header h2 {
-      font-size: 2rem;
-      text-align: left;
-    }
-    .section-header .description {
-        font-size: 1.1rem;
-        max-width: 100%;
-      }
-    .glass-card {
-      padding: 20px;
-    }
-  
-    .icon-wrapper {
-      width: 48px;
-      height: 48px;
-      font-size: 1.4rem;
-    }
-  
-    .card-text {
-      font-size: 0.85rem;
-    }
+
+  .card-title {
+    font-size: 1.2rem;
   }
-  
+
+  .card-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 5rem 0;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .section-header .description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .glass-card {
+    padding: 20px 16px;
+    min-height: 200px;
+  }
+
+  .icon-wrapper {
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-header h2 {
+    font-size: 1.7rem;
+    text-align: left;
+  }
+
+  .section-header .description {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    text-align: left;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .glass-card {
+    padding: 18px;
+    min-height: 180px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+  }
+
+  .card-link {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .section-header h2 {
+    font-size: 2rem;
+    text-align: left;
+  }
+
+  .section-header .description {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+
+  .glass-card {
+    padding: 20px;
+  }
+
+  .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+
+  .card-text {
+    font-size: 0.85rem;
+  }
+} 

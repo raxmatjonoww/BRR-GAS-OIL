@@ -24,7 +24,6 @@
   --gray-light: #a5aaba;
 }
 
-/* ======================== Body va overlay ======================= */
 body {
   margin: 0;
   min-width: 200px;
@@ -35,10 +34,9 @@ body {
   position: relative;
   background-color: #000713;
   overflow-x: hidden;
-  padding-top: 60px; /* Navbar uchun joy */
+  padding-top: 60px;
 }
 
-/* Grid overlay body ustida */
 body::before {
   content: '';
   position: absolute;
@@ -49,7 +47,6 @@ body::before {
   z-index: 0;
 }
 
-/* ======================== Max-width container ======================= */
 #root {
   width: 100%;
   max-width: 1500px;
@@ -58,8 +55,6 @@ body::before {
   padding: 0 1rem;
   box-sizing: border-box;
 }
-
-/* ======================== Buttons ======================= */
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -80,7 +75,6 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-/* ======================== Light mode ======================= */
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
@@ -95,7 +89,6 @@ button:focus-visible {
   }
 }
 
-/* ======================== Responsive ======================= */
 @media (max-width: 1024px) {
   #root {
     padding: 0 2rem;

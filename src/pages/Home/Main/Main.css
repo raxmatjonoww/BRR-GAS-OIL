@@ -1,7 +1,5 @@
-/* Google Fonts'dan Montserrat shriftini import qilish */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
-/* ======================== Global o'zgaruvchilar ======================== */
 :root {
   --green: #4F9F42;
   --blue: #2E6AB3;
@@ -12,12 +10,9 @@
   --dark-bg: #000713;
   --max-width: 1400px;
   --transition-speed: 0.3s ease;
-  --font-family-primary: 'Montserrat', sans-serif; /* Montserrat shriftini chaqirish */
+  --font-family-primary: 'Montserrat', sans-serif;
 }
 
-
-
-/* ======================== Asosiy Konteyner ======================== */
 .Main {
   width: 100%;
   min-height: 100vh;
@@ -40,7 +35,6 @@
   text-align: center;
 }
 
-/* ======================== Matn Bloki ======================== */
 .Main-text {
   flex: 1 1 auto;
   max-width: 540px;
@@ -60,24 +54,20 @@
 .Main-text p {
   font-family: var(--font-family-primary);
   font-size: clamp(1rem, 3vw, 1.4rem);
-  /* Moslashuvchan shrift o'lchami */
   margin-bottom: 2rem;
   color: var(--gray-light);
 }
 
-/* ======================== Tugmalar Bloki ======================== */
 .Main-buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  /* Markazga joylash */
   gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .Main-buttons button {
   padding: 0.75rem 1.75rem;
-  /* Rem birliklariga o'tkazildi */
   font-size: 1rem;
   font-weight: 600;
   border-radius: 50px;
@@ -112,7 +102,6 @@
   transform: translateX(4px);
 }
 
-/* ======================== Xususiyatlar Bloki ======================== */
 .Main-features {
   display: flex;
   align-items: center;
@@ -158,13 +147,10 @@
   height: 2rem;
   background-color: rgba(255, 255, 255, 0.1);
   display: none;
-  /* Standart holatda yashirilgan */
 }
 
-/* ======================== Logotip Bloki ======================== */
 .Main-logo {
   display: none;
-  /* Standart holatda yashirilgan */
 }
 
 .pulse-wrapper {
@@ -209,11 +195,9 @@
   }
 }
 
-/* ======================== Responsiv sozlamalar ======================== */
 @media (min-width: 769px) {
   .Main__container {
     flex-direction: row;
-    /* Katta ekranlarda yonma-yon joylashish */
     text-align: left;
   }
   .Main-text h1 {
@@ -234,7 +218,6 @@
 
   .Main-logo {
     display: flex;
-    /* Katta ekranlarda ko'rsatish */
   }
 
   .Main-text {
@@ -243,7 +226,6 @@
 
   .divider {
     display: block;
-    /* Katta ekranlarda ko'rsatish */
   }
 }
 
@@ -270,6 +252,5 @@
 
   .feature {  
     display: none;
-    /* Eng kichik ekranlarda yashiriladi */
   }
 }

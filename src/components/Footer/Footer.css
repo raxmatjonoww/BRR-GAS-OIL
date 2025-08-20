@@ -1,4 +1,3 @@
-/* General variables */
 :root {
   --brr-orange: #E8832A;
   --brr-green: #4F9F42;
@@ -7,11 +6,10 @@
   --gray: #a4a9b3;
 }
 
-/* Footer umumiy */
 .footer {
   padding: 5rem 0rem 0rem;
   font-family: var(--font-family-primary);
-  background: transparent; /* fon bo‘sh */
+  background: transparent;
   color: var(--light-text);
 }
 
@@ -25,11 +23,11 @@
   padding-top: 3rem;
 }
 
-/* Logo qismi */
 .footer-logo {
   display: flex;
   align-items: center;
 }
+
 .footer-logo-img {
   width: 50px;
   height: 50px;
@@ -38,9 +36,11 @@
   object-fit: contain;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .footer-logo-img:hover {
   transform: scale(1.12);
 }
+
 .footer-logo-text {
   margin-left: 10px;
   font-size: 1.2rem;
@@ -49,7 +49,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Tavsif */
 .footer-desc {
   margin-top: 1.5rem;
   color: var(--gray);
@@ -57,6 +56,7 @@
   line-height: 1.7;
   max-width: 380px;
 }
+
 .footer-desc span {
   color: var(--gray);
   font-weight: 600;
@@ -65,7 +65,6 @@
   line-height: 1.5;
 }
 
-/* Bo‘lim sarlavhasi */
 .footer-title {
   font-size: 1.35rem;
   font-weight: 700;
@@ -73,6 +72,7 @@
   color: var(--brr-orange);
   position: relative;
 }
+
 .footer-title::after {
   content: "";
   display: block;
@@ -83,12 +83,12 @@
   border-radius: 2px;
 }
 
-/* Linklar */
 .footer-links {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .footer-link {
   display: inline-block;
   margin-bottom: 0.8rem;
@@ -97,17 +97,18 @@
   font-size: 1.05rem;
   transition: color 0.3s ease, transform 0.2s ease;
 }
+
 .footer-link:hover {
   color: var(--brr-orange);
   transform: translateX(5px);
 }
 
-/* Kontaktlar */
 .footer-contacts {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .footer-contacts li {
   display: flex;
   align-items: center;
@@ -115,21 +116,29 @@
   margin-bottom: 1.1rem;
   font-size: 1.05rem;
 }
+
 .footer-contacts a {
   color: var(--light-text);
   text-decoration: none;
   transition: color 0.3s ease;
 }
+
 .footer-contacts a:hover {
   color: var(--brr-orange);
 }
 
-/* Icon ranglari */
-.icon-green { color: var(--brr-green); }
-.icon-blue { color: var(--brr-blue); }
-.icon-orange { color: var(--brr-orange); }
+.icon-green {
+  color: var(--brr-green);
+}
 
-/* Flex container for quick links */
+.icon-blue {
+  color: var(--brr-blue);
+}
+
+.icon-orange {
+  color: var(--brr-orange);
+}
+
 .footer-quick-links {
   flex: 1;
   display: flex;
@@ -140,7 +149,6 @@
   margin-top: -24px;
 }
 
-/* Footer pastki qismi */
 .footer-bottom {
   border-top: 1px solid #d1d5db;
   margin-top: 3rem;
@@ -150,20 +158,19 @@
   color: var(--gray);
 }
 
-/* Responsiv */
 @media (max-width: 1024px) {
   .footer-container {
     flex-direction: column;
     gap: 3rem;
   }
+
   .footer-quick-links {
     flex-direction: column;
     gap: 2rem;
   }
 
-  /* Add this to hide the specified sections on mobile */
-  .footer-quick-links > div:nth-of-type(1),
-  .footer-quick-links > div:nth-of-type(2) {
+  .footer-quick-links>div:nth-of-type(1),
+  .footer-quick-links>div:nth-of-type(2) {
     display: none;
   }
 }
@@ -172,12 +179,15 @@
   .footer-logo-text {
     font-size: 1.3rem;
   }
+
   .footer-desc {
     font-size: 1.1rem;
   }
+
   .footer-title {
     font-size: 1.4rem;
   }
+
   .footer-link,
   .footer-contacts a {
     font-size: 1.1rem;

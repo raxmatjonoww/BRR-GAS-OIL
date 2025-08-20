@@ -1,6 +1,6 @@
 import React from "react";
 import "./Main2.css";
-import aboutImage from "../../../assets/гсм-1.jpg"; // rasm manzilingiz
+import aboutImage from "../../../assets/гсм-1.jpg";
 
 const Main2 = () => {
   return (

@@ -12,10 +12,8 @@
   --transition: 0.3s ease;
 }
 
-/* ===== ORDER SECTION ===== */
 .order-section {
   width: 100%;
-  /* background: var(--dark-bg); */
   padding: 100px 0px;
   font-family: var(--font-family-primary);
   display: flex;
@@ -30,7 +28,6 @@
   gap: 40px;
 }
 
-/* MAP */
 .order-map {
   flex: 1;
   min-height: 400px;
@@ -39,10 +36,8 @@
   box-shadow: 0 6px 20px rgba(46, 106, 179, 0.3);
 }
 
-/* CONTENT */
 .order-content {
   flex: 1;
-  /* background: rgba(255, 255, 255, 0.02); */
   border: 2px solid rgba(46, 106, 179, 0.2);
   border-radius: 20px;
   padding: 0px 30px;
@@ -69,7 +64,6 @@
   line-height: 1.6;
 }
 
-/* BUTTONS */
 .order-buttons {
   display: flex;
   gap: 20px;
@@ -89,7 +83,6 @@
   text-decoration: none;
 }
 
-/* Primary Button */
 .order-btn.primary {
   background: linear-gradient(45deg, var(--green), var(--blue));
   color: var(--text-light);
@@ -102,7 +95,6 @@
   box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
 }
 
-/* Outline Button */
 .order-btn.outline {
   background: transparent;
   color: var(--blue);
@@ -126,14 +118,15 @@
   transform: translateX(4px);
 }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 992px) {
   .order-container {
     flex-direction: column;
   }
+
   .order-section {
     padding: 40px 0px;
   }
+
   .order-map {
     min-height: 300px;
   }
@@ -151,6 +144,7 @@
   .order-section {
     padding: 10px 0px;
   }
+
   .order-title {
     font-size: 1.7rem;
   }

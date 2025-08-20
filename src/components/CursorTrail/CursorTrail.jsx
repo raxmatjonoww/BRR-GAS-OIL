@@ -3,17 +3,15 @@ import "./CursorTrail.css";
 
 const CursorTrail = () => {
   useEffect(() => {
-    // Mobil qurilma ekanligini tekshirish funksiyasi
     const isMobileDevice = () => {
       const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-      // Quyidagi so'zlar mobil qurilmalar user-agentlarida bo'ladi
       return /android|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent);
     };
 
     if (isMobileDevice()) {
-      return; // Agar mobil qurilma bo'lsa, kodni to'xtatamiz
+      return;
     }
-
+    
     const numParticles = 1;
     const particles = [];
 

@@ -7,8 +7,6 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-container">
-
-        {/* Logo & About */}
         <div className="footer-about">
           <div className="footer-logo">
             <img src={logo} alt="BRR GAS OIL INTERNATIONAL" className="footer-logo-img" />
@@ -22,8 +20,6 @@ const Footer = () => {
             Суббота – Воскресенье: выходной
           </p>
         </div>
-
-        {/* Quick Links */}
         <div className="footer-quick-links">
           <div>
             <h3 className="footer-title">Быстрые ссылки</h3>
@@ -67,8 +63,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      {/* Bottom */}
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} BRR GAS OIL INTERNATIONAL. Все права защищены.</p>
       </div>

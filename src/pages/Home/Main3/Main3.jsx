@@ -6,11 +6,8 @@ import "./Main3.css";
 const Main3 = () => {
   return (
     <section className="services-section">
-      {/* Background animation */}
       <div className="animated-bg"></div>
-
       <div className="container">
-        {/* Header */}
         <div className="section-header">
           <h2 className="title-gradient">Наши Услуги</h2>
           <p className="description">
@@ -18,10 +15,7 @@ const Main3 = () => {
             всех ваших автомобильных и промышленных потребностей.
           </p>
         </div>
-
-        {/* Services grid */}
         <div className="services-grid">
-          {/* Card 1 */}
           <div className="glass-card">
             <div className="icon-wrapper green pulse">
               <Droplets size={36} />
@@ -35,8 +29,6 @@ const Main3 = () => {
               Подробнее <ArrowRight className="icon" />
             </Link>
           </div>
-
-          {/* Card 2 */}
           <div className="glass-card">
             <div className="icon-wrapper orange pulse">
               <Fuel size={36} />
@@ -50,8 +42,6 @@ const Main3 = () => {
               Подробнее <ArrowRight className="icon" />
             </Link>
           </div>
-
-          {/* Card 3 */}
           <div className="glass-card">
             <div className="icon-wrapper blue pulse">
               <Car size={36} />

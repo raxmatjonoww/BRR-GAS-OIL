@@ -10,7 +10,6 @@ const Contact = () => {
         <p>
         Свяжитесь с нами и отправьте свои вопросы! ✅
         </p>
-
         <form className="contact-form">
           <div className="form-group">
             <input type="text" placeholder="Имя" required />
