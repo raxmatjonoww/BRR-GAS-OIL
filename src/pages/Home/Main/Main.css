@@ -1,3 +1,7 @@
+/* Google Fonts'dan Montserrat shriftini import qilish */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ======================== Global o'zgaruvchilar ======================== */
 :root {
   --green: #4F9F42;
   --blue: #2E6AB3;
@@ -7,37 +11,47 @@
   --text-light: #fff;
   --dark-bg: #000713;
   --max-width: 1400px;
-  --transition: 0.3s ease;
+  --transition-speed: 0.3s ease;
+  --font-family-primary: 'Montserrat', sans-serif;
 }
 
+/* ======================== Asosiy Konteyner ======================== */
 .Main {
   width: 100%;
-  padding: 0px 0rem;
+  min-height: 100vh;
   display: flex;
-  height: 90vh;
+  align-items: center;
   justify-content: center;
-  font-family: 'Poppins', sans-serif;
+  padding: 2rem 0rem;
+  /* Moslashuvchan padding qo'shildi */
+  font-family: var(--font-family-primary);
+  /* Montserrat shriftiga o'zgartirildi */
   position: relative;
+  /* background-color: var(--dark-bg); */
+  color: var(--text-light);
 }
 
 .Main__container {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  /* Kichik ekranlar uchun ustun tartibi */
   align-items: center;
   width: 100%;
   max-width: var(--max-width);
   gap: 3rem;
-  flex-wrap: wrap;
   z-index: 1;
 }
 
+/* ======================== Matn Bloki ======================== */
 .Main-text {
-  flex: 1 1 400px;
+  flex: 1 1 auto;
   max-width: 540px;
+  text-align: left;
+  /* Matn doimo chapga tekislangan */
 }
 
 .Main-text h1 {
-  font-size: 2.7rem;
+  font-size: clamp(2rem, 6vw, 2.7rem);
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 1rem;
@@ -47,20 +61,23 @@
 }
 
 .Main-text p {
-  font-size: 1.4rem;
+  font-size: clamp(1rem, 3vw, 1.4rem);
   margin-bottom: 2rem;
   color: var(--gray-light);
 }
 
+/* ======================== Tugmalar Bloki ======================== */
 .Main-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: flex-start;
+  /* Tugmalar doimo chapga tekislangan */
+  gap: 1.25rem;
   margin-bottom: 2rem;
 }
 
 .Main-buttons button {
-  padding: 12px 28px;
+  padding: 0.75rem 1.75rem;
   font-size: 1rem;
   font-weight: 600;
   border-radius: 50px;
@@ -68,26 +85,17 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: all var(--transition);
+  transition: all var(--transition-speed);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.primary-btn {
-  background: linear-gradient(45deg, var(--green), var(--blue));
-  color: var(--text-light);
-}
-
-.primary-btn:hover {
-  background: linear-gradient(45deg, var(--blue), var(--green));
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
-}
-
+.primary-btn,
 .secondary-btn {
   background: linear-gradient(45deg, var(--green), var(--blue));
   color: var(--text-light);
 }
 
+.primary-btn:hover,
 .secondary-btn:hover {
   background: linear-gradient(45deg, var(--blue), var(--green));
   transform: translateY(-3px);
@@ -95,20 +103,23 @@
 }
 
 .icon {
-  margin-left: 8px;
+  margin-left: 0.5rem;
   vertical-align: middle;
-  transition: transform var(--transition);
+  transition: transform var(--transition-speed);
 }
 
 .primary-btn:hover .icon {
   transform: translateX(4px);
 }
 
+/* ======================== Xususiyatlar Bloki ======================== */
 .Main-features {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  justify-content: flex-start;
+  /* Xususiyatlar doimo chapga tekislangan */
   flex-wrap: wrap;
+  gap: 2rem;
 }
 
 .feature {
@@ -118,7 +129,7 @@
   font-size: 1.2rem;
   font-weight: 500;
   color: var(--gray-light);
-  transition: all var(--transition);
+  transition: all var(--transition-speed);
 }
 
 .feature:hover {
@@ -132,7 +143,7 @@
   padding: 0.5rem;
   border-radius: 50%;
   background-color: rgba(79, 159, 66, 0.2);
-  transition: all var(--transition);
+  transition: all var(--transition-speed);
 }
 
 .orange-bg {
@@ -147,13 +158,12 @@
   width: 1px;
   height: 2rem;
   background-color: rgba(255, 255, 255, 0.1);
-  transition: background-color var(--transition);
+  display: none;
 }
 
+/* ======================== Logotip Bloki ======================== */
 .Main-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: none;
 }
 
 .pulse-wrapper {
@@ -182,60 +192,59 @@
 }
 
 @keyframes pulse {
-  0% { transform: scale(1.9); opacity: 0.7; }
-  50% { transform: scale(1.9); opacity: 0.4; }
-  100% { transform: scale(1.9); opacity: 0.7; }
-}
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
 
-/* ======================== Responsive ======================= */
-@media (max-width: 1024px) {
-  .pulse-wrapper {
-    width: 300px;
-    height: 300px;
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
   }
 }
 
-@media (max-width: 768px) {
-  .Main {
-    height: auto;
-    padding: 4rem 0rem;
-  }
+/* ======================== Responsiv sozlamalar ======================== */
+@media (min-width: 769px) {
   .Main__container {
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
+    flex-direction: row;
   }
+
   .Main-logo {
-    display: none;
+    display: flex;
   }
+
   .Main-text {
-    text-align: left;
+    flex: 1 1 400px;
   }
-  .Main-buttons {
-    justify-content: center;
+
+  .divider {
+    display: block;
+  }
+}
+
+@media (min-width: 1025px) {
+  .pulse-wrapper {
+    width: 400px;
+    height: 400px;
   }
 }
 
 @media (max-width: 480px) {
-  .Main {
-    height: auto;
-    padding: 3rem 0rem;
-  }
-  .Main-text h1 {
-    font-size: 2rem;
-  }
-  .Main-text p {
-    font-size: 1rem;
-  }
   .Main-buttons {
     flex-direction: column;
-    gap: 12px;
+    gap: 1rem;
   }
-  .divider {
-    display: none;
-  }
+
   .feature {
-    font-size: 0.9rem;
+    font-size: 1rem;
+  }
+
+  .divider {
     display: none;
   }
 }
