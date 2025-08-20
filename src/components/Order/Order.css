@@ -16,7 +16,7 @@
 .order-section {
   width: 100%;
   /* background: var(--dark-bg); */
-  padding: 80px 0px;
+  padding: 100px 0px;
   font-family: var(--font-family-primary);
   display: flex;
   justify-content: center;
@@ -131,7 +131,9 @@
   .order-container {
     flex-direction: column;
   }
-
+  .order-section {
+    padding: 40px 0px;
+  }
   .order-map {
     min-height: 300px;
   }
@@ -146,6 +148,9 @@
 }
 
 @media (max-width: 576px) {
+  .order-section {
+    padding: 10px 0px;
+  }
   .order-title {
     font-size: 1.7rem;
   }

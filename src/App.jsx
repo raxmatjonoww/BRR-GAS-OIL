@@ -51,7 +51,7 @@ const styles = {
     alignItems: 'center',
   },
   logo: {
-    width: '150px', // kerak bo'lsa o'zgartiring
+    width: '150px', 
     animation: 'pulse 1s infinite',
   },
 };
