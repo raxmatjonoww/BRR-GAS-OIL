@@ -20,14 +20,16 @@
     gap: 3rem;
     z-index: 1;
     overflow: hidden;
-    box-shadow: 0 0px 40px rgba(46, 106, 179, 0.3), 
-                0 5px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    /* background: rgba(255, 255, 255, 0.02); */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0px 40px rgba(46, 106, 179, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.35s ease;
   }
   
   .Main3-content:hover {
-    box-shadow: 0 0px 50px rgba(46, 106, 179, 0.5), 
-                0 10px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0px 55px rgba(46, 106, 179, 0.5),
+                0 15px 25px rgba(0, 0, 0, 0.2);
   }
   
   /* Gradient border */
@@ -38,8 +40,8 @@
     border-radius: 20px;
     padding: 2px;
     background: linear-gradient(135deg, #4F9F42, #2E6AB3, #E8832A);
-    -webkit-mask: 
-      linear-gradient(#fff 0 0) content-box, 
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -49,48 +51,59 @@
   
   /* ======================== Text & Image ======================= */
   .Main3-text {
-    max-width: 550px;
+    max-width: 600px;
   }
   
-  .Main3 h2 {
-    font-size: 3rem;
+  .Main3 h3 {
+    font-size: 2.5rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
     background: linear-gradient(135deg, #4F9F42, #2E6AB3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   
-  .Main3 .intro {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: #fff;
+  .Main3 .company-services ul {
+    list-style: none;
+    padding-left: 0;
   }
   
-  .Main3 .description {
-    font-size: 1.3rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
+  .Main3 .company-services li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    line-height: 1.8rem;
   }
   
-  .Main3-image {  
-    align-items: center;
+  .Main3 .company-services li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2E6AB3;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  
+  .Main3-image {
     display: flex;
+    align-items: center;
     justify-content: center;
   }
   
   .Main3-image img {
     width: 100%;
-    max-width: 500px;
+    max-width: 400px;
     border-radius: 20px;
-    object-fit: cover;
+
   }
-  
   
   /* ======================== Responsive ======================= */
   @media (max-width: 1024px) {
     .Main3-content {
       gap: 2rem;
+      padding: 30px 40px;
       box-shadow: none;
     }
     .Main3-content::before {
@@ -107,20 +120,19 @@
       flex-direction: column-reverse;
       align-items: center;
       text-align: center;
+      padding: 20px;
       box-shadow: none;
     }
     .Main3-content::before {
       display: none;
     }
-    .Main3-content:hover {
-      box-shadow:none;
-    }
     .Main3-image img {
       max-width: 100%;
       box-shadow: none;
     }
-    .Main3-image img:hover {
-      box-shadow: none;
+    .Main3 .company-services li {
+      text-align: left;
+      padding-left: 1.8rem;
     }
   }
   
@@ -133,24 +145,14 @@
       text-align: left;
       box-shadow: none;
     }
-    .Main3-content::before {
-      display: none;
+    .Main3 h3 {
+      font-size: 1.4rem;
     }
-    .Main3-content:hover {
-      box-shadow:none;
+    .Main3 .company-services li {
+      font-size: 1rem;
     }
-    .Main3 h2 {
-      font-size: 2rem;
-    }
-    .Main3 .intro,
-    .Main3 .description {
-      font-size: 1.1rem;
-    }
-    .Main3 .company-services h3 {
-      font-size: 1.2rem;
-    }
-    .Main3-image img:hover {
-      box-shadow: none; 
+    .Main3-image img {
+      max-width: 100%;
     }
   }
   

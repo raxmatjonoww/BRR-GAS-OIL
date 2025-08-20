@@ -7,9 +7,6 @@ const Main3 = () => {
     <div className="Main3">
       <div className="Main3__container">
         <div className="Main3-content">
-          <div className="Main3-image">
-            <img src={aboutImage} alt="О нас BRR Gas Oil" />
-          </div>
           <div className="Main3-text">
             <div className="company-services">
               <h3>Наша компания:</h3>
@@ -28,6 +25,9 @@ const Main3 = () => {
                 </li>
               </ul>
             </div>
+          </div>
+          <div className="Main3-image">
+            <img src={aboutImage} alt="О нас BRR Gas Oil" />
           </div>
         </div>
       </div>

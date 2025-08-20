@@ -1,0 +1,16 @@
+.trail-dot {
+    position: fixed;
+    top: -10px;
+    left: -12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a5bff 0%, #00d4ff 80%);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    filter: blur(0px);
+    opacity: 0.9;
+    transition: transform 0.1s ease-out;
+  }
+  
