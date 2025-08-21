@@ -8,7 +8,6 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState(false);
 
-  // 🔥 Sahifa ochilganda yuqoriga scroll qilish
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -37,13 +36,23 @@ const Contact = () => {
     const time = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
     const date = now.toLocaleDateString("ru-RU");
 
-    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}\n Дата: ${date}\n Время: ${time}\n День: ${dayName}`;
+    const msg = `📩 Новая заявка:\n\n👤 Имя: ${formData.name}\n📞 Телефон: ${formData.phone}\n✉️ Email: ${formData.email}\n📅 Дата: ${date}\n🕒 Время: ${time}\n📌 День: ${dayName}`;
 
     try {
-      await fetch(
-        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}`
+      const response = await fetch(
+        `https://api.telegram.org/bot${botToken}/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: msg }),
+        }
       );
 
+      if (!response.ok) {
+        throw new Error("Ошибка при отправке в Telegram");
+      }
+
+      // 🔔 Ovoz
       const audio = new Audio(successSound);
       audio.volume = 1.0;
       audio.play();
@@ -51,8 +60,8 @@ const Contact = () => {
       setFormData({ name: "", phone: "", email: "" });
       setModal(true);
       setTimeout(() => setModal(false), 3500);
-    } catch {
-      alert("Произошла ошибка. Попробуйте снова.");
+    } catch (err) {
+      alert("❌ Ошибка: " + err.message);
     } finally {
       setLoading(false);
     }
