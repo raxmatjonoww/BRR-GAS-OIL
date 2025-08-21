@@ -1,191 +1,153 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
-:root{
-  --green:#4F9F42;
-  --blue:#2E6AB3;
-  --orange:#E8832A;
-  --gray:#a5aaba;
-  --text:#fff;
-  --bg:#000713;
-  --card: rgba(255,255,255,0.06);
-  --radius:20px;
-  --maxw:1200px;
-  --tr: .3s ease;
+:root {
+  --green: #4F9F42;
+  --blue: #2E6AB3;
+  --orange: #E8832A;
+  --orange-light: #FFB347;
+  --gray-light: #a5aaba;
+  --text-light: #fff;
+  --dark-bg: #0b0f1a;
+  --max-width: 1400px;
+  --transition: 0.35s ease;
 }
 
-.gas-section{
-  width:100%;
-  display:flex;
-  justify-content:center;
-  padding:64px 16px;
-  color:var(--text);
-  font-family: "Montserrat", sans-serif;
+/* ==========================
+   Gasoline Section
+========================== */
+.gasoline {
+  width: 100%;
+  padding: clamp(3rem, 6vw, 8rem) 0;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* background: var(--dark-bg); */
+  color: var(--text-light);
 }
 
-.gas-container{
-  width:100%;
-  max-width:var(--maxw);
-  background: linear-gradient(180deg, rgba(46,106,179,0.10), rgba(79,159,66,0.10));
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.35);
-  backdrop-filter: blur(10px);
-  transition: transform var(--tr), box-shadow var(--tr);
+
+.gasoline-header {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto 4rem;
+  padding: 0 15px;
 }
 
-.gas-container.pulse{
-  animation: pulseCard .6s ease;
-}
-@keyframes pulseCard{
-  0%{ transform: scale(.99); box-shadow: 0 12px 40px rgba(0,0,0,.35);}
-  50%{ transform: scale(1.01); box-shadow: 0 18px 48px rgba(0,0,0,.45);}
-  100%{ transform: scale(1); box-shadow: 0 12px 40px rgba(0,0,0,.35);}
-}
-
-.gas-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  margin-bottom: 18px;
+.gasoline-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.2rem;
 }
 
-.gas-title-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
+.gasoline-header p {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--gray-light);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
-.gas-drop{
-  font-size:28px;
-  color: var(--blue);
-  filter: drop-shadow(0 0 10px rgba(46,106,179,.45));
+
+/* ==========================
+   Cards Grid
+========================== */
+.gasoline-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 0px;
 }
-.gas-header h2{
-  font-size:1.6rem;
-  font-weight:700;
+
+.gasoline-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 40px 25px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  backdrop-filter: blur(14px);
+  /* background: rgba(255, 255, 255, 0.03); */
+  overflow: hidden;
+}
+
+.gasoline-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
   background: linear-gradient(135deg, var(--green), var(--blue));
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-}
-
-.gas-meta{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.gas-updated{
-  color:var(--gray);
-  font-size:.95rem;
-}
-.gas-refresh{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  border:none;
-  border-radius:12px;
-  padding:10px 14px;
-  color:#fff;
-  background: linear-gradient(135deg, var(--green), var(--blue));
-  cursor:pointer;
-  transition: transform var(--tr), box-shadow var(--tr), opacity var(--tr);
-  box-shadow: 0 6px 18px rgba(46,106,179,.35);
-}
-.gas-refresh:hover:not(:disabled){
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(46,106,179,.45);
-}
-.gas-refresh:disabled{
-  opacity:.5; cursor:not-allowed;
-}
-.gas-refresh svg{ font-size:18px; }
-
-.gas-grid{
-  display:grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap:16px;
-  margin-top:12px;
-}
-
-.gas-card{
-  background: var(--card);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 18px;
-  padding: 20px;
-  position:relative;
-  overflow:hidden;
-  transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
-}
-.gas-card::after{
-  content:"";
-  position:absolute; inset:-40%;
-  background: radial-gradient(closest-side, rgba(255,255,255,.06), transparent 60%);
-  transform: rotate(15deg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   pointer-events: none;
+  z-index: -1;
 }
-.gas-card:hover{
+
+.gasoline-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0px 30px rgba(46, 106, 179, 0.25), 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================
+   Card Content
+========================== */
+.gasoline-card h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--orange-light);
+}
+
+.gasoline-card p {
+  font-size: 1.1rem;
+  color: var(--gray-light);
+  margin-bottom: 20px;
+}
+
+.card-btn {
+  padding: 10px 25px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: 2px solid var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+  background: transparent;
+  color: var(--blue);
+  transition: var(--transition);
+}
+
+.card-btn:hover {
+  background: var(--blue);
+  color: var(--text-light);
+  box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
   transform: translateY(-4px);
-  border-color: rgba(255,255,255,.16);
-  box-shadow: 0 16px 40px rgba(0,0,0,.35);
 }
 
-.gas-card-top{
-  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
-}
-
-.gas-badge{
-  display:inline-block;
-  font-weight:700;
-  padding:6px 12px;
-  border-radius:999px;
-  letter-spacing:.5px;
-  font-size:.95rem;
-  color:#fff;
-}
-.badge-92{ background: linear-gradient(135deg, var(--green), var(--blue)); }
-.badge-95{ background: linear-gradient(135deg, var(--orange), var(--blue)); }
-
-.trend{ font-size:22px; }
-.trend.up{ color:#36d17a; filter: drop-shadow(0 0 6px rgba(54,209,122,.5)); }
-.trend.down{ color:#ff6b6b; filter: drop-shadow(0 0 6px rgba(255,107,107,.5)); }
-.trend.same{ color:#b7c0d0; }
-
-.gas-price{
-  font-size:2.2rem;
-  font-weight:700;
-  line-height:1.1;
-  margin-bottom:8px;
-}
-.gas-currency{
-  display:inline-block;
-  margin-left:8px;
-  font-size:.95rem;
-  font-weight:600;
-  color:var(--gray);
-}
-
-.gas-details{
-  margin:0; padding-left:18px; color:var(--gray); line-height:1.6;
-}
-.gas-details .hint{ opacity:.9; font-size:.95rem; }
-
-.gas-footer{
-  display:flex; align-items:center; gap:16px;
-  margin-top:16px; color:var(--gray); flex-wrap:wrap;
-}
-.legend{ display:inline-flex; align-items:center; gap:8px; font-size:.95rem; }
-.legend-ico{ font-size:18px; }
-.legend-ico.up{ color:#36d17a; }
-.legend-ico.down{ color:#ff6b6b; }
-.legend-ico.same{ color:#b7c0d0; }
-
-/* Responsive */
-@media (max-width: 992px){
-  .gas-grid{ grid-template-columns: 1fr; }
-  .gas-header{ align-items: flex-start; flex-direction: column; }
-}
-@media (max-width: 576px){
-  .gas-container{ padding:18px; border-radius:16px; }
-  .gas-header h2{ font-size:1.35rem; }
-  .gas-price{ font-size:1.9rem; }
+/* ==========================
+   Responsive
+========================== */
+@media (max-width: 576px) {
+  .gasoline-header h1 {
+    text-align: left;
+  }
+  .gasoline-header p {
+    text-align: left;
+  }
+  .gasoline-cards {
+    gap: 1.5rem;
+  }
 }
