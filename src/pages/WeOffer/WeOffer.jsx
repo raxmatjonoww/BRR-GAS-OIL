@@ -1,11 +1,12 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect } from "react";
 import { CheckCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "./WeOffer.css";
 
 import truck from "../../assets/truck.png";
-import factory from "../../assets/factory.webp";
+import factory from "../../assets/factory.png";
 import worker from "../../assets/worker.png";
 
 const sections = [
@@ -57,21 +58,16 @@ const sections = [
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.2,
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  }),
-};
-
 const WeOffer = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: "ease-out-cubic",
+    });
+  }, []);
 
   const handleClick = () => {
     navigate("/contact");
@@ -80,23 +76,20 @@ const WeOffer = () => {
   return (
     <section className="weoffer">
       <div className="weoffer__container">
-        <h2 className="weoffer-title">
+        <h2 className="weoffer-title" data-aos="fade-up">
           Что мы предлагаем для вашего производства
         </h2>
-        <p className="weoffer-subtitle">
+        <p className="weoffer-subtitle" data-aos="fade-up" data-aos-delay="100">
           Для более детальной консультации свяжитесь с нами
         </p>
 
         <div className="weoffer-grid">
           {sections.map((section, index) => (
-            <motion.div
+            <div
               key={section.id}
               className="weoffer-card"
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={cardVariants}
+              data-aos="fade-up"
+              data-aos-delay={index * 150}
             >
               <div className="weoffer-card-header">
                 <img
@@ -124,7 +117,7 @@ const WeOffer = () => {
                   Подробнее
                 </button>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
