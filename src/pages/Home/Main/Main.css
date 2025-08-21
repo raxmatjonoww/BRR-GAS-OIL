@@ -18,10 +18,11 @@
 /* ======================== Main Section ======================= */
 .Main {
   width: 100%;
-  padding: 10rem 0rem;
+  min-height: 90vh; /* content bo‘yicha moslashadi */
+  padding: 8rem 0rem;
   display: flex;
-  height: 90vh;
   justify-content: center;
+  align-items: center;
   font-family: var(--font-family);
   position: relative;
 }
@@ -37,48 +38,47 @@
 
 .Main-text {
   max-width: 590px;
-  font-family: var(--font-family);
 }
 
 .Main-text h1 {
   max-width: 600px;
-  font-size: 2.9rem;
+  font-size: 3rem;
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 1rem;
   background: linear-gradient(135deg, var(--green), var(--blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-family: var(--font-family);
 }
 
 .Main-text p {
   font-size: 1.4rem;
   margin-bottom: 2rem;
   color: var(--gray-light);
-  font-family: var(--font-family);
 }
 
+/* ======================== Buttons ======================= */
 .Main-buttons {
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .Main-buttons button {
-  padding: 12px 28px;
+  padding: 14px 35px;
   font-size: 1rem;
   font-weight: 600;
   border-radius: 50px;
   border: none;
   cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   position: relative;
   overflow: hidden;
-  transition: all var(--transition);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  font-family: var(--font-family);
 }
 
+/* Primary button */
 .primary-btn {
   background: linear-gradient(45deg, var(--green), var(--blue));
   color: var(--text-light);
@@ -86,37 +86,39 @@
 
 .primary-btn:hover {
   background: linear-gradient(45deg, var(--blue), var(--green));
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(46, 106, 179, 0.4);
 }
 
+/* Secondary button */
 .secondary-btn {
-  background: linear-gradient(45deg, var(--green), var(--blue));
+  background: linear-gradient(45deg, var(--orange), var(--blue));
   color: var(--text-light);
 }
 
 .secondary-btn:hover {
-  background: linear-gradient(45deg, var(--blue), var(--green));
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
+  background: linear-gradient(45deg, var(--blue), var(--orange));
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(232, 131, 42, 0.4);
 }
 
-.icon {
+/* Button ichidagi icon bo‘lsa */
+button .icon {
   margin-left: 8px;
   vertical-align: middle;
   transition: transform var(--transition);
 }
 
-.primary-btn:hover .icon {
+button:hover .icon {
   transform: translateX(4px);
 }
 
+/* ======================== Features ======================= */
 .Main-features {
   display: flex;
   align-items: center;
   gap: 2rem;
   flex-wrap: wrap;
-  font-family: var(--font-family);
 }
 
 .feature {
@@ -127,7 +129,6 @@
   font-weight: 500;
   color: var(--gray-light);
   transition: all var(--transition);
-  font-family: var(--font-family);
 }
 
 .feature:hover {
@@ -158,9 +159,9 @@
   width: 1px;
   height: 2rem;
   background-color: rgba(255, 255, 255, 0.1);
-  transition: background-color var(--transition);
 }
 
+/* ======================== Logo qismi ======================= */
 .Main-logo {
   flex: 0 0 400px;
   display: flex;
@@ -170,8 +171,8 @@
 
 .pulse-wrapper {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 380px;
+  height: 380px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -199,40 +200,43 @@
 
 /* ======================== Responsive ======================= */
 
-/* Laptop & kichik desktop */
-@media (max-width: 1024px) {
+/* Laptop */
+@media (max-width: 1200px) {
   .Main {
-    height: auto;
     padding: 6rem 0rem;
   }
+  .Main-text h1 {
+    font-size: 2.5rem;
+  }
   .pulse-wrapper {
-    width: 300px;
-    height: 300px;
+    width: 320px;
+    height: 320px;
   }
 }
 
 /* Tablet */
-@media (max-width: 768px) {
-  .Main {
-    height: auto;
-    padding: 5rem 0rem;
-  }
+@media (max-width: 992px) {
   .Main__container {
     flex-direction: column;
     align-items: flex-start;
-    gap: 2.5rem; /* oldingi 40rem o‘rniga normal */
+    gap: 2.5rem;
   }
   .Main-logo {
     display: none;
   }
   .Main-text {
-    text-align: left;
     max-width: 100%;
+    text-align: left;
+  }
+  .Main-text h1 {
+    font-size: 2.2rem;
+  }
+  .Main-text p {
+    font-size: 1.1rem;
   }
   .Main-buttons {
     flex-direction: column;
     width: 100%;
-    gap: 1rem;
   }
   .Main-buttons button {
     width: 100%;
@@ -241,17 +245,12 @@
   .Main-features {
     display: none;
   }
-  .primary-btn,
-  .secondary-btn {
-    box-shadow: none;
-  }
 }
 
 /* Mobile */
-@media (max-width: 480px) {
+@media (max-width: 576px) {
   .Main {
-    height: auto;
-    padding: 9rem 0rem;
+    padding: 4rem 0rem;
   }
   .Main-text h1 {
     font-size: 1.8rem;
@@ -260,30 +259,8 @@
   .Main-text p {
     font-size: 1rem;
   }
-  .Main-buttons {
-    flex-direction: column;
-    width: 100%;
-    gap: 1rem;
-  }
   .Main-buttons button {
-    width: 100%;
-    text-align: center;
-    padding: 10px 20px;
-  }
-  .Main-features {
-    display: none;
-  }
-  .divider {
-    display: none;
-  }
-  .feature {
-    font-size: 0.9rem;
-  }
-  .pulse-wrapper {
-    width: 220px;
-    height: 220px;
-  }
-  .logo-img {
-    box-shadow: none;
+    font-size: 0.95rem;
+    padding: 12px 24px;
   }
 }
