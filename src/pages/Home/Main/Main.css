@@ -198,24 +198,36 @@
 }
 
 /* ======================== Responsive ======================= */
+
+/* Laptop & kichik desktop */
 @media (max-width: 1024px) {
+  .Main {
+    height: auto;
+    padding: 6rem 0rem;
+  }
   .pulse-wrapper {
     width: 300px;
     height: 300px;
   }
 }
 
+/* Tablet */
 @media (max-width: 768px) {
+  .Main {
+    height: auto;
+    padding: 5rem 0rem;
+  }
   .Main__container {
     flex-direction: column;
     align-items: flex-start;
-    gap: 40rem;
+    gap: 2.5rem; /* oldingi 40rem o‘rniga normal */
   }
   .Main-logo {
     display: none;
   }
   .Main-text {
     text-align: left;
+    max-width: 100%;
   }
   .Main-buttons {
     flex-direction: column;
@@ -235,9 +247,15 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
+  .Main {
+    height: auto;
+    padding: 9rem 0rem;
+  }
   .Main-text h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
+    line-height: 1.3;
   }
   .Main-text p {
     font-size: 1rem;
@@ -245,11 +263,12 @@
   .Main-buttons {
     flex-direction: column;
     width: 100%;
-    gap: 20px;
+    gap: 1rem;
   }
   .Main-buttons button {
     width: 100%;
     text-align: center;
+    padding: 10px 20px;
   }
   .Main-features {
     display: none;
@@ -260,9 +279,10 @@
   .feature {
     font-size: 0.9rem;
   }
-  .primary-btn,
-  .secondary-btn,
-  .pulse-wrapper,
+  .pulse-wrapper {
+    width: 220px;
+    height: 220px;
+  }
   .logo-img {
     box-shadow: none;
   }
