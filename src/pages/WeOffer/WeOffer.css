@@ -61,41 +61,49 @@
   }
 }
 
-/* Card */
 .weoffer-card {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  backdrop-filter: blur(14px);
-  background: none;
-  transition: transform var(--transition), box-shadow var(--transition);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  z-index: 1;
-}
-
-/* Gradient border */
-.weoffer-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  padding: 0.6px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--green), var(--blue), var(--orange));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.weoffer-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0px 25px rgba(46, 106, 179, 0.3), 0 10px 20px rgba(0, 0, 0, 0.25);
-}
-
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    background: none;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    z-index: 1;
+  }
+  
+  /* Gradient border */
+  .weoffer-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 0.6px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--green), var(--blue), var(--orange));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  
+  /* Card hover */
+  .weoffer-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(46, 106, 179, 0.35), 0 5px 20px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Rasmni kattalashtirish va yengil brightness */
+  .weoffer-card:hover .weoffer-card-image {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+    transition: transform 0.5s ease, filter 0.5s ease;
+  }
+  
 /* Header */
 .weoffer-card-header {
   position: relative;
