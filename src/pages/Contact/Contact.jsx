@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FiUser, FiPhone, FiMail } from "react-icons/fi";
 import "./Contact.css";
+import successSound from "../../assets/succes.mp3"; 
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", email: "" });
@@ -14,9 +15,31 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    const botToken = "YOUR_BOT_TOKEN";
-    const chatId = "YOUR_CHAT_ID";
-    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}`;
+    const botToken = "7583617431:AAFQHOg7AiE9N7ZOCXIPErItIdDd7mtLUyY";
+    const chatId = "5507546111";
+
+    const now = new Date();
+    const days = [
+      "Воскресенье",
+      "Понедельник",
+      "Вторник",
+      "Среда",
+      "Четверг",
+      "Пятница",
+      "Суббота",
+    ];
+    const dayName = days[now.getDay()];
+    const time = now.toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const date = now.toLocaleDateString("ru-RU", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+
+    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}\n Время: ${time}\n День: ${dayName}\n Дата: ${date}`;
 
     try {
       await fetch(
@@ -24,6 +47,12 @@ const Contact = () => {
           msg
         )}`
       );
+
+      // 🔔 звук
+      const audio = new Audio(successSound);
+      audio.volume = 1.0;
+      audio.play();
+
       setFormData({ name: "", phone: "", email: "" });
       setModal(true);
       setTimeout(() => setModal(false), 3500);
@@ -44,7 +73,7 @@ const Contact = () => {
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="input-group">
-            <FiUser className="icon" />
+            <FiUser className="icons" />
             <input
               type="text"
               name="name"
@@ -57,7 +86,7 @@ const Contact = () => {
           </div>
 
           <div className="input-group">
-            <FiPhone className="icon" />
+            <FiPhone className="icons" />
             <input
               type="text"
               name="phone"
@@ -70,7 +99,7 @@ const Contact = () => {
           </div>
 
           <div className="input-group">
-            <FiMail className="icon" />
+            <FiMail className="icons" />
             <input
               type="email"
               name="email"
