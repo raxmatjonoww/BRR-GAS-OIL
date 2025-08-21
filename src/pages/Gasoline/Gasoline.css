@@ -22,14 +22,16 @@
   text-align: center;
   position: relative;
   overflow: hidden;
+  /* background: var(--dark-bg); */
   color: var(--text-light);
 }
+
 
 .gasoline-header {
   position: relative;
   z-index: 1;
   max-width: var(--max-width);
-  margin: 0 auto 4rem;
+  margin: 0 auto 3rem;
   padding: 0 15px;
 }
 
@@ -39,7 +41,6 @@
   background: linear-gradient(45deg, var(--green), var(--blue), var(--orange));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 1rem;
 }
 
 .gasoline-header p {
@@ -61,7 +62,7 @@
   gap: 2.5rem;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0;
+  padding: 0 0px;
 }
 
 .gasoline-card {
@@ -73,7 +74,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
   backdrop-filter: blur(14px);
+  /* background: rgba(255, 255, 255, 0.03); */
   overflow: hidden;
 }
 
@@ -93,13 +96,9 @@
   z-index: -1;
 }
 
-/* Hover faqat katta ekranda ishlaydi */
-@media (min-width: 992px) {
-  .gasoline-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0px 30px rgba(46, 106, 179, 0.25),
-                0 10px 20px rgba(0, 0, 0, 0.2);
-  }
+.gasoline-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0px 30px rgba(46, 106, 179, 0.25), 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* ==========================
@@ -108,7 +107,7 @@
 .gasoline-card h2 {
   font-size: clamp(1.3rem, 2.5vw, 1.6rem);
   font-weight: 700;
-  margin-bottom: 10px;
+  /* margin-bottom: 10px; */
   color: var(--orange-light);
 }
 
@@ -130,28 +129,26 @@
   transition: var(--transition);
 }
 
-/* Hover faqat katta ekranda ishlaydi */
-@media (min-width: 992px) {
-  .card-btn:hover {
-    background: var(--blue);
-    color: var(--text-light);
-    box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
-    transform: translateY(-4px);
-  }
+.card-btn:hover {
+  background: var(--blue);
+  color: var(--text-light);
+  box-shadow: 0 6px 18px rgba(46, 106, 179, 0.35);
+  transform: translateY(-4px);
 }
 
 /* ==========================
    Responsive
 ========================== */
 @media (max-width: 576px) {
+  .gasoline-header {
+    margin: 0 auto 2rem;
+    padding: 0 5px;
+  }
   .gasoline-header h1 {
     text-align: left;
-    font-size: 40px;
-    margin-bottom: 10px;
   }
   .gasoline-header p {
     text-align: left;
-    font-size: 20px;
   }
   .gasoline-cards {
     gap: 1.5rem;
