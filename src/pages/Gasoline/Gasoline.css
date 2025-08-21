@@ -153,4 +153,16 @@
   .gasoline-cards {
     gap: 1.5rem;
   }
+  .gasoline-header h1 {
+    font-size: 30px;
+  }
+  
+  .gasoline-header p {
+    font-size: 15px;
+  }
+  .gasoline-card:hover {
+    transform: translateY(0px);
+    box-shadow: none;
+  }
+  
 }
