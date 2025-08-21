@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FiUser, FiPhone, FiMail } from "react-icons/fi";
 import "./Contact.css";
 import successSound from "../../assets/succes.mp3"; 
@@ -7,6 +7,11 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", email: "" });
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState(false);
+
+  // 🔥 Sahifa ochilganda yuqoriga scroll qilish
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -29,26 +34,16 @@ const Contact = () => {
       "Суббота",
     ];
     const dayName = days[now.getDay()];
-    const time = now.toLocaleTimeString("ru-RU", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const date = now.toLocaleDateString("ru-RU", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
+    const time = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const date = now.toLocaleDateString("ru-RU");
 
-    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}\n Время: ${time}\n День: ${dayName}\n Дата: ${date}`;
+    const msg = `Имя: ${formData.name}\nТелефон: ${formData.phone}\nEmail: ${formData.email}\n Дата: ${date}\n Время: ${time}\n День: ${dayName}`;
 
     try {
       await fetch(
-        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(
-          msg
-        )}`
+        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}`
       );
 
-      // 🔔 звук
       const audio = new Audio(successSound);
       audio.volume = 1.0;
       audio.play();
