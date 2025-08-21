@@ -22,6 +22,7 @@ const Navbar = () => {
           <a href="/" onClick={closeMenu}>Главная</a>
           <a href="/products" onClick={closeMenu}>Продукты</a>
           <a href="/gasoline" onClick={closeMenu}>Бензин</a>
+          <a href="/weoffer" onClick={closeMenu}>Мы предлагаем</a>
           <a href="/blog" onClick={closeMenu}>Блог</a>
           <a href="/contact" onClick={closeMenu}>Контакты</a>
         </nav>

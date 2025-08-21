@@ -10,6 +10,8 @@ import Footer from './components/Footer/Footer';
 import logo from './assets/logo.png';
 import Contact from './pages/Contact/Contact';
 import Gasoiline from "./pages/Gasoline/Gasoline";
+import WeOffer from "./pages/WeOffer/WeOffer";
+import Products from './pages/Products/Products';
 import './App.css';
 
 function App() {
@@ -52,8 +54,10 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<Contact />} />
         <Route path="/gasoline" element={<Gasoiline />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/weoffer" element={<WeOffer />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Order />
       <Footer />

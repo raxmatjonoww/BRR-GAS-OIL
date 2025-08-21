@@ -25,19 +25,20 @@ const Footer = () => {
             <h3 className="footer-title">Быстрые ссылки</h3>
             <ul className="footer-links">
               <li><Link to="/" className="footer-link">Главная</Link></li>
-              <li><Link to="/" className="footer-link">Продукты</Link></li>
-              <li><Link to="/" className="footer-link">Бензин</Link></li>
-              <li><Link to="/" className="footer-link">Контакты</Link></li>
-              <li><Link to="/" className="footer-link">Блог</Link></li>
+              <li><Link to="/products" className="footer-link">Продукты</Link></li>
+              <li><Link to="/gasoline" className="footer-link">Бензин</Link></li>
+              <li><Link to="/blog" className="footer-link">Блог</Link></li>
+              <li><Link to="/weoffer" className="footer-link">Мы предлагаем</Link></li>
+              <li><Link to="/contact" className="footer-link">Контакты</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="footer-title">Продукты</h3>
             <ul className="footer-links">
-              <li><Link to="/products?brand=mobil" className="footer-link">Масла Mobil</Link></li>
-              <li><Link to="/products?brand=shell" className="footer-link">Масла Shell</Link></li>
-              <li><Link to="/products?brand=tatneft" className="footer-link">Масла Татнефть</Link></li>
-              <li><Link to="/products?category=gasoline" className="footer-link">Бензин 92/95</Link></li>
+              <li><Link to="/products" className="footer-link">Масла Mobil</Link></li>
+              <li><Link to="/products" className="footer-link">Масла Shell</Link></li>
+              <li><Link to="/products" className="footer-link">Масла Татнефть</Link></li>
+              <li><Link to="/products" className="footer-link">Бензин 92/95</Link></li>
             </ul>
           </div>
           <div>
