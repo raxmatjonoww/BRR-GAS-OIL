@@ -12,11 +12,12 @@
   --transition: 0.35s ease;
 }
 
+/* Main Section */
 .weoffer {
-  padding: 80px 0;
-  background: none;
+  padding: 80px 0px;
   font-family: "Montserrat", sans-serif;
   color: var(--text-light);
+  background: none;
 }
 
 .weoffer__container {
@@ -79,7 +80,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  padding: 2px;
+  padding: 0.6px;
   border-radius: 20px;
   background: linear-gradient(135deg, var(--green), var(--blue), var(--orange));
   -webkit-mask:
@@ -173,14 +174,18 @@
 
 /* Подробнее button */
 .weoffer-card-button {
-  margin-top: 1rem;
-  padding: 0.6rem 1.2rem;
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.8rem 0;
   background: linear-gradient(135deg, var(--green), var(--blue), var(--orange));
   color: var(--text-light);
   font-weight: 600;
+  font-size: 1rem;
   border: none;
   border-radius: 12px;
   cursor: pointer;
+  text-align: center;
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
@@ -189,18 +194,66 @@
   box-shadow: 0 5px 15px rgba(46, 106, 179, 0.4);
 }
 
-/* Responsive */
-@media (max-width: 576px) {
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .weoffer-card-header {
+    height: 200px;
+  }
+  .weoffer-card-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+    .weoffer {
+        padding: 60px 0px;
+      }
+      
   .weoffer-title {
     text-align: left;
-    font-size: 1.8rem;
+    font-size: 2rem;
   }
   .weoffer-subtitle {
     text-align: left;
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+  .weoffer-card-header {
+    height: 180px;
+  }
+  .weoffer-card-body {
+    padding: 20px 12px;
+  }
+  .weoffer-card-item {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+    .weoffer {
+        padding: 40px 0px;
+      }
+      
+  .weoffer-grid {
+    gap: 20px;
+  }
+  .weoffer-title {
+    font-size: 1.8rem;
+  }
+  .weoffer-subtitle {
     font-size: 0.95rem;
   }
   .weoffer-card:hover {
     transform: none;
     box-shadow: none;
+  }
+  .weoffer-card-header {
+    height: 150px;
+  }
+  .weoffer-card-title {
+    font-size: 1.1rem;
+  }
+  .weoffer-card-button {
+    font-size: 0.95rem;
   }
 }

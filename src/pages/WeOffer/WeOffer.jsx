@@ -73,7 +73,7 @@ const cardVariants = {
 const WeOffer = () => {
   const navigate = useNavigate();
 
-  const handleContactClick = () => {
+  const handleClick = () => {
     navigate("/contact");
   };
 
@@ -119,7 +119,7 @@ const WeOffer = () => {
                 </ul>
                 <button
                   className="weoffer-card-button"
-                  onClick={handleContactClick}
+                  onClick={handleClick}
                 >
                   Подробнее
                 </button>
