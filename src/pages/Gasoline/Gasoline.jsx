@@ -23,13 +23,13 @@ const Gasoline = () => {
 
       <div className="gasoline-cards">
         {fuels.map((fuel) => (
-          <article key={fuel.id} className="gasoline-card">
+          <div key={fuel.id} className="gasoline-card">
             <h2>{fuel.title}</h2>
             <p>{fuel.desc}</p>
             <button className="card-btn" onClick={handleRedirect}>
               Подробнее
             </button>
-          </article>
+          </div>
         ))}
       </div>
     </section>
