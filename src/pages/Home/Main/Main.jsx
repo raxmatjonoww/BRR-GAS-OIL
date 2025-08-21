@@ -8,12 +8,15 @@ const Main = () => {
   return (
     <div className="Main">
       <div className="Main__container">
+        {/* Text Section */}
         <div className="Main-text">
           <h1>Масла и Топливо Премиум Качества</h1>
           <p>
             BRR GAS OIL INTERNATIONAL предлагает высококачественные масла Mobil, Shell и Tatneft,
             а также премиальный бензин марок 92/95 для всех ваших автомобильных потребностей.
           </p>
+
+          {/* Buttons */}
           <div className="Main-buttons">
             <Link to="/products">
               <button className="primary-btn">
@@ -25,10 +28,11 @@ const Main = () => {
               <button className="secondary-btn">
                 Связаться с Нами
                 <ChevronRight className="icon" />
-
               </button>
             </Link>
           </div>
+
+          {/* Features */}
           <div className="Main-features">
             <div className="feature">
               <span className="icon-bg"><Droplets size={20} /></span>
@@ -41,6 +45,8 @@ const Main = () => {
             </div>
           </div>
         </div>
+
+        {/* Logo Section */}
         <div className="Main-logo">
           <div className="pulse-wrapper">
             <div className="pulse-circle"></div>

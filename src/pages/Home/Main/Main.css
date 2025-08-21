@@ -1,5 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+/* ======================== Google Fonts ======================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
+/* ======================== Variables ======================== */
 :root {
   --green: #4F9F42;
   --blue: #2E6AB3;
@@ -8,263 +10,260 @@
   --gray-light: #a5aaba;
   --text-light: #fff;
   --dark-bg: #000713;
-  --card-bg: rgba(0, 7, 19, 0.9);
-  --radius: 18px;
-  --transition: 0.3s ease;
   --max-width: 1400px;
+  --transition: 0.3s ease;
   --font-family: 'Montserrat', sans-serif;
 }
 
-/* ========== BASE ========== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.contact-section {
+/* ======================== Main Section ======================= */
+.Main {
   width: 100%;
-  padding: 80px 0;
+  padding: 10rem 0rem;
   display: flex;
+  height: 90vh;
   justify-content: center;
   font-family: var(--font-family);
-  color: var(--text-light);
-  background: var(--dark-bg);
-}
-
-.contact-container {
-  max-width: var(--max-width);
-  width: 100%;
-  display: flex;
-  gap: 40px;
-  align-items: stretch;
-  flex-wrap: wrap;
-  background: transparent;
-}
-
-/* ========== LEFT TEXT ========== */
-.contact-left {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.contact-left h2 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--green), var(--blue));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 16px;
-}
-
-.contact-left p {
-  font-size: 1.1rem;
-  color: var(--gray-light);
-  max-width: 450px;
-  line-height: 1.6;
-}
-
-/* ========== FORM ========== */
-.contact-form {
-  flex: 1.2;
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
-}
-
-.input-group {
   position: relative;
 }
 
-.input-group input {
+.Main__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 100%;
-  padding: 16px 16px 16px 46px;
-  border-radius: 12px;
-  border: 2px solid transparent;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-light);
-  font-size: 1rem;
-  transition: var(--transition);
+  max-width: var(--max-width);
+  gap: 3rem;
 }
 
-.input-group input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 10px rgba(46, 106, 179, 0.4);
-  outline: none;
+.Main-text {
+  max-width: 590px;
+  font-family: var(--font-family);
 }
 
-.input-group label {
-  position: absolute;
-  left: 46px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.95rem;
+.Main-text h1 {
+  max-width: 600px;
+  font-size: 2.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-family);
+}
+
+.Main-text p {
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
   color: var(--gray-light);
-  pointer-events: none;
-  transition: var(--transition);
+  font-family: var(--font-family);
 }
 
-.input-group input:focus+label,
-.input-group input:not(:placeholder-shown)+label {
-  top: -8px;
-  left: 40px;
-  font-size: 0.75rem;
-  background: var(--dark-bg);
-  color: var(--orange-light);
-  padding: 0 6px;
-  border-radius: 4px;
+.Main-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.Main-buttons button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-family: var(--font-family);
+}
+
+.primary-btn {
+  background: linear-gradient(45deg, var(--green), var(--blue));
+  color: var(--text-light);
+}
+
+.primary-btn:hover {
+  background: linear-gradient(45deg, var(--blue), var(--green));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
+}
+
+.secondary-btn {
+  background: linear-gradient(45deg, var(--green), var(--blue));
+  color: var(--text-light);
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(45deg, var(--blue), var(--green));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(46, 106, 179, 0.4);
 }
 
 .icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.2rem;
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: transform var(--transition);
+}
+
+.primary-btn:hover .icon {
+  transform: translateX(4px);
+}
+
+.Main-features {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-family: var(--font-family);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
   color: var(--gray-light);
-  transition: var(--transition);
+  transition: all var(--transition);
+  font-family: var(--font-family);
 }
 
-.input-group input:focus ~ .icon {
-  color: var(--orange);
-}
-
-/* ========== BUTTON ========== */
-button {
-  padding: 14px 22px;
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--green), var(--blue));
+.feature:hover {
   color: var(--text-light);
-  cursor: pointer;
-  transition: var(--transition);
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, var(--blue), var(--orange));
-  box-shadow: 0 6px 18px rgba(46, 106, 179, 0.4);
-}
-
-button:disabled {
-  background: var(--gray-light);
-  cursor: not-allowed;
-}
-
-/* ========== LOADER ========== */
-.loader {
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: var(--text-light);
+.icon-bg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  background-color: rgba(79, 159, 66, 0.2);
+  transition: all var(--transition);
+  box-shadow: 0px 0px 10px;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.orange-bg {
+  background-color: rgba(232, 131, 42, 0.2);
 }
 
-/* ========== MODAL ========== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
+.feature:hover .icon-bg {
+  transform: scale(1.1);
+  box-shadow: 0px 0px 20px;
+}
+
+.divider {
+  width: 1px;
+  height: 2rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color var(--transition);
+}
+
+.Main-logo {
+  flex: 0 0 400px;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
 }
 
-.modal-content {
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  padding: 2rem;
-  text-align: center;
-  max-width: 420px;
-  width: 90%;
-  animation: fadeIn 0.3s ease;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+.pulse-wrapper {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.modal-check {
-  font-size: 3rem;
-  color: var(--green);
-  margin-bottom: 1rem;
+.pulse-circle {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 106, 179, 0.3) 0%, rgba(79, 159, 66, 0.2) 50%, rgba(232, 131, 42, 0.1) 100%);
+  animation: pulse 2s ease-in-out infinite;
 }
 
-.modal-content p {
-  font-size: 1rem;
-  color: var(--gray-light);
+.logo-img {
+  width: 95%;
+  border-radius: 50%;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes pulse {
+  0% { transform: scale(1.1); opacity: 0.7; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(1.1); opacity: 0.7; }
 }
 
-/* ========== RESPONSIVE ========== */
-@media (max-width: 992px) {
-  .contact-container {
+/* ======================== Responsive ======================= */
+@media (max-width: 1024px) {
+  .pulse-wrapper {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Main__container {
     flex-direction: column;
-    text-align: center;
-    gap: 28px;
+    align-items: flex-start;
+    gap: 40rem;
   }
-
-  .contact-left p {
-    margin: 0 auto;
+  .Main-logo {
+    display: none;
+  }
+  .Main-text {
+    text-align: left;
+  }
+  .Main-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  .Main-buttons button {
+    width: 100%;
+    text-align: center;
+  }
+  .Main-features {
+    display: none;
+  }
+  .primary-btn,
+  .secondary-btn {
+    box-shadow: none;
   }
 }
 
-@media (max-width: 576px) {
-  .contact-left h2 {
-    font-size: 1.8rem;
+@media (max-width: 480px) {
+  .Main-text h1 {
+    font-size: 2rem;
   }
-
-  .contact-left p {
+  .Main-text p {
     font-size: 1rem;
   }
-
-  .contact-form {
-    padding: 20px;
+  .Main-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
   }
-}
-
-@media (max-width: 300px) {
-  .contact-left h2 {
-    font-size: 1.3rem;
+  .Main-buttons button {
+    width: 100%;
+    text-align: center;
   }
-
-  .contact-left p {
-    font-size: 0.85rem;
+  .Main-features {
+    display: none;
   }
-
-  .contact-form {
-    padding: 14px;
-    border-radius: 12px;
+  .divider {
+    display: none;
   }
-
-  .input-group input {
-    font-size: 0.8rem;
-    padding: 12px 12px 12px 38px;
+  .feature {
+    font-size: 0.9rem;
   }
-
-  .input-group label {
-    font-size: 0.7rem;
-    left: 38px;
-  }
-
-  button {
-    font-size: 0.85rem;
-    padding: 10px;
-    border-radius: 8px;
+  .primary-btn,
+  .secondary-btn,
+  .pulse-wrapper,
+  .logo-img {
+    box-shadow: none;
   }
 }
