@@ -113,7 +113,7 @@
 
 .glass-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 45px rgba(46, 106, 179, 0.25), 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0px 35px rgba(46, 106, 179, 0.25), 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* Icon Wrapper */
@@ -251,6 +251,7 @@
   }
   .glass-card:hover {
     transform: translateY(0px);
+    box-shadow: none;
   }
   .section-header h2 {
     font-size: 2.3rem;

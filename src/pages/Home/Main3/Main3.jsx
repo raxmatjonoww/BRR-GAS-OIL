@@ -9,7 +9,7 @@ const services = [
     icon: <Droplets size={36} />,
     title: "Премиальные Смазочные Материалы",
     text: "Мы предлагаем широкий ассортимент моторных масел и смазочных материалов от надежных мировых брендов.",
-    link: "/products?category=oil",
+    link: "/products",
     color: "green",
   },
   {
@@ -17,7 +17,7 @@ const services = [
     icon: <Fuel size={36} />,
     title: "Качественное Топливо",
     text: "Наш бензин марок 92 и 95 обеспечивает оптимальную производительность для любых транспортных средств.",
-    link: "/products?category=gasoline",
+    link: "/products",
     color: "orange",
   },
   {
@@ -25,7 +25,7 @@ const services = [
     icon: <Car size={36} />,
     title: "Автомобильный Уход",
     text: "Решения для обслуживания автомобилей с широким выбором специализированных продуктов.",
-    link: "/products?category=accessories",
+    link: "/products",
     color: "blue",
   },
 ];
