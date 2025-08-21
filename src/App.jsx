@@ -9,6 +9,7 @@ import Order from "./components/Order/Order";
 import Footer from './components/Footer/Footer';
 import logo from './assets/logo.png';
 import Contact from './pages/Contact/Contact';
+import Gasoiline from "./pages/Gasoline/Gasoline";
 import './App.css';
 
 function App() {
@@ -52,6 +53,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/gasoline" element={<Gasoiline />} />
       </Routes>
       <Order />
       <Footer />

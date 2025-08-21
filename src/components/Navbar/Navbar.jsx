@@ -20,9 +20,9 @@ const Navbar = () => {
         </div>
         <nav className={`Navbar__links ${menuOpen ? 'active' : ''}`}>
           <a href="/" onClick={closeMenu}>Главная</a>
-          <a href="http://localhost:5174/" onClick={closeMenu}>Продукты</a>
-          <a href="/" onClick={closeMenu}>Бензин</a>
-          <a href="/" onClick={closeMenu}>Блог</a>
+          <a href="/products" onClick={closeMenu}>Продукты</a>
+          <a href="/gasoline" onClick={closeMenu}>Бензин</a>
+          <a href="/blog" onClick={closeMenu}>Блог</a>
           <a href="/contact" onClick={closeMenu}>Контакты</a>
         </nav>
         <div className="Navbar__toggle" onClick={toggleMenu}>
