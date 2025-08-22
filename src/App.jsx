@@ -12,6 +12,7 @@ import Contact from './pages/Contact/Contact';
 import Gasoiline from "./pages/Gasoline/Gasoline";
 import WeOffer from "./pages/WeOffer/WeOffer";
 import Products from './pages/Products/Products';
+import Blog from './pages/Blog/Blog';
 import './App.css';
 
 function App() {
@@ -57,6 +58,7 @@ function App() {
         <Route path="/gasoline" element={<Gasoiline />} />
         <Route path="/products" element={<Products />} />
         <Route path="/weoffer" element={<WeOffer />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Order />
