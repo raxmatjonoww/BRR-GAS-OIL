@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { FiUser, FiPhone, FiMail } from "react-icons/fi";
 import "./Contact.css";
 import successSound from "../../assets/succes.mp3";
@@ -7,9 +7,14 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", email: "" });
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState(false);
+  const audioRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // 🎵 Audio preload
+    audioRef.current = new Audio(successSound);
+    audioRef.current.load();
   }, []);
 
   const handleChange = (e) =>
@@ -19,8 +24,8 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    const botToken = "7583617431:AAFebe57oe7hsU6tNxI62DorgcpUfyI6XSo"; // Bot tokenni yoz
-    const chatIds = ["5507546111", "1910387372"]; // 🔥 Bir nechta chatId massivda
+    const botToken = "7583617431:AAFebe57oe7hsU6tNxI62DorgcpUfyI6XSo";
+    const chatIds = ["5507546111", "1910387372"];
 
     const now = new Date();
     const days = [
@@ -39,7 +44,14 @@ const Contact = () => {
     });
     const date = now.toLocaleDateString("ru-RU");
 
-    const msg = `📩 Новая заявка:\n\n👤 Имя: ${formData.name}\n📞 Телефон: ${formData.phone}\n✉️ Email: ${formData.email}\n📅 Дата: ${date}\n🕒 Время: ${time}\n📌 День: ${dayName}`;
+    const msg = `📩 Новая заявка:
+    
+👤 Имя: ${formData.name}
+📞 Телефон: ${formData.phone}
+✉️ Email: ${formData.email}
+📅 Дата: ${date}
+🕒 Время: ${time}
+📌 День: ${dayName}`;
 
     try {
       // 🔥 Har bir chatId ga alohida yuboriladi
@@ -53,11 +65,13 @@ const Contact = () => {
         )
       );
 
-      // 🔔 Ovoz
-      const audio = new Audio(successSound);
-      audio.volume = 1.0;
-      audio.play();
+      // 🎵 Success sound
+      if (audioRef.current) {
+        audioRef.current.currentTime = 0; // boshidan
+        audioRef.current.play().catch(() => {}); // agar autoplay block bo‘lsa xato bermaydi
+      }
 
+      // ✅ Reset form
       setFormData({ name: "", phone: "", email: "" });
       setModal(true);
       setTimeout(() => setModal(false), 3500);
