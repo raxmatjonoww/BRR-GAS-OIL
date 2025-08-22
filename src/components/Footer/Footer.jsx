@@ -27,8 +27,8 @@ const Footer = () => {
               <li><Link to="/" className="footer-link">Главная</Link></li>
               <li><Link to="/products" className="footer-link">Продукты</Link></li>
               <li><Link to="/gasoline" className="footer-link">Бензин</Link></li>
-              <li><Link to="/blog" className="footer-link">Блог</Link></li>
-              <li><Link to="/weoffer" className="footer-link">Мы предлагаем</Link></li>
+              {/* <li><Link to="/blog" className="footer-link">Блог</Link></li> */}
+              {/* <li><Link to="/weoffer" className="footer-link">Мы предлагаем</Link></li> */}
               <li><Link to="/contact" className="footer-link">Контакты</Link></li>
             </ul>
           </div>

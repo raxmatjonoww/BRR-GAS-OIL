@@ -1,28 +1,37 @@
+/* ======================== Google Fonts ======================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ======================== CSS Variables ======================== */
 :root {
   --brr-orange: #E8832A;
   --brr-green: #4F9F42;
   --brr-blue: #2E6AB3;
   --light-text: rgb(216, 216, 216);
   --gray: #a4a9b3;
+  --font-family-primary: 'Montserrat', sans-serif;
+  --max-width: 1400px;
 }
 
+/* ======================== Footer Base ======================== */
 .footer {
-  padding: 5rem 0rem 0rem;
+  padding: 5rem 1rem 2rem;
   font-family: var(--font-family-primary);
   background: transparent;
   color: var(--light-text);
 }
 
 .footer-container {
-  max-width: 1400px;
+  max-width: var(--max-width);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4rem;
   padding-top: 3rem;
+  text-align: left;
 }
 
+/* ======================== Footer Logo ======================== */
 .footer-logo {
   display: flex;
   align-items: center;
@@ -31,7 +40,7 @@
 .footer-logo-img {
   width: 50px;
   height: 50px;
-  padding: 5px;
+  /* padding: 5px; */
   border-radius: 50%;
   object-fit: contain;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -49,6 +58,7 @@
   letter-spacing: 0.5px;
 }
 
+/* ======================== Footer Description ======================== */
 .footer-desc {
   margin-top: 1.5rem;
   color: var(--gray);
@@ -65,6 +75,7 @@
   line-height: 1.5;
 }
 
+/* ======================== Footer Titles ======================== */
 .footer-title {
   font-size: 1.35rem;
   font-weight: 700;
@@ -83,6 +94,7 @@
   border-radius: 2px;
 }
 
+/* ======================== Footer Links ======================== */
 .footer-links {
   list-style: none;
   padding: 0;
@@ -103,6 +115,7 @@
   transform: translateX(5px);
 }
 
+/* ======================== Footer Contacts ======================== */
 .footer-contacts {
   list-style: none;
   padding: 0;
@@ -127,6 +140,7 @@
   color: var(--brr-orange);
 }
 
+/* ======================== Icon Colors ======================== */
 .icon-green {
   color: var(--brr-green);
 }
@@ -139,6 +153,7 @@
   color: var(--brr-orange);
 }
 
+/* ======================== Footer Quick Links ======================== */
 .footer-quick-links {
   flex: 1;
   display: flex;
@@ -149,6 +164,7 @@
   margin-top: -24px;
 }
 
+/* ======================== Footer Bottom ======================== */
 .footer-bottom {
   border-top: 1px solid #d1d5db;
   margin-top: 3rem;
@@ -158,6 +174,7 @@
   color: var(--gray);
 }
 
+/* ======================== Responsive ======================== */
 @media (max-width: 1024px) {
   .footer-container {
     flex-direction: column;
@@ -175,21 +192,50 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .footer-logo-text {
-    font-size: 1.3rem;
-  }
-
-  .footer-desc {
     font-size: 1.1rem;
   }
 
+  .footer-desc {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
   .footer-title {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
   }
 
   .footer-link,
   .footer-contacts a {
-    font-size: 1.1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 3rem 0.5rem 0rem;
+  }
+
+  .footer-title::after {
+    width: 40px;
+    height: 2px;
+  }
+
+  .footer-logo img {
+    width: 50px;
+    height: 50px;
+  }
+  .footer-logo-text {
+    font-size: 1rem;
+  }
+
+  .footer-desc {
+    font-size: 0.95rem;
+  }
+
+  .footer-link,
+  .footer-contacts a {
+    font-size: 0.95rem;
   }
 }
