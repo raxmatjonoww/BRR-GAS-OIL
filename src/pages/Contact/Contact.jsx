@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FiUser, FiPhone, FiMail } from "react-icons/fi";
 import "./Contact.css";
-import successSound from "../../assets/succes.mp3"; 
+import successSound from "../../assets/succes.mp3";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", phone: "", email: "" });
@@ -19,8 +19,8 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    const botToken = "7583617431:AAFQHOg7AiE9N7ZOCXIPErItIdDd7mtLUyY";
-    const chatId = "5507546111";
+    const botToken = "YOUR_BOT_TOKEN"; // Bot tokenni yoz
+    const chatIds = ["5507546111", "1910387372"]; // 🔥 Bir nechta chatId massivda
 
     const now = new Date();
     const days = [
@@ -33,24 +33,25 @@ const Contact = () => {
       "Суббота",
     ];
     const dayName = days[now.getDay()];
-    const time = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const time = now.toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const date = now.toLocaleDateString("ru-RU");
 
     const msg = `📩 Новая заявка:\n\n👤 Имя: ${formData.name}\n📞 Телефон: ${formData.phone}\n✉️ Email: ${formData.email}\n📅 Дата: ${date}\n🕒 Время: ${time}\n📌 День: ${dayName}`;
 
     try {
-      const response = await fetch(
-        `https://api.telegram.org/bot${botToken}/sendMessage`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: msg }),
-        }
+      // 🔥 Har bir chatId ga alohida yuboriladi
+      await Promise.all(
+        chatIds.map((id) =>
+          fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: id, text: msg }),
+          })
+        )
       );
-
-      if (!response.ok) {
-        throw new Error("Ошибка при отправке в Telegram");
-      }
 
       // 🔔 Ovoz
       const audio = new Audio(successSound);
@@ -71,7 +72,9 @@ const Contact = () => {
     <section className="contact-section">
       <div className="contact-container">
         <div className="contact-left">
-          <h2>Затрудняетесь <br /> с выбором?</h2>
+          <h2>
+            Затрудняетесь <br /> с выбором?
+          </h2>
           <p>Заполните форму и мы перезвоним вам в ближайшее время</p>
         </div>
 
