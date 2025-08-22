@@ -19,7 +19,7 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    const botToken = "YOUR_BOT_TOKEN"; // Bot tokenni yoz
+    const botToken = "7583617431:AAFebe57oe7hsU6tNxI62DorgcpUfyI6XSo"; // Bot tokenni yoz
     const chatIds = ["5507546111", "1910387372"]; // 🔥 Bir nechta chatId massivda
 
     const now = new Date();
