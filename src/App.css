@@ -43,8 +43,8 @@
   
   @media (max-width: 480px) {
     .scroll-to-top {
-      width: 45px;
-      height: 45px;
+      width: 0px;
+      height: 51px;
       bottom: 20px;
       right: 20px;
     }
